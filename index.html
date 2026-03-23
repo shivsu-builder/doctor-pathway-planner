@@ -1,970 +1,1224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
-<title>Path to Doctor — Complete Roadmap</title>
-<meta name="theme-color" content="#f8fafc"/>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>"/>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:#f8fafc;color:#1e293b;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;overflow-x:hidden}
-::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:#f1f5f9}::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px}
-button{font-family:inherit}input{font-family:inherit}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Path to Doctor">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236366f1'/><text y='.9em' font-size='75' x='12'>🩺</text></svg>">
+  <title>Path to Doctor - Medical School Planner</title>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    button {
+      min-height: 44px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .bottom-nav {
+      padding-bottom: env(safe-area-inset-bottom, 12px);
+    }
+    .page-content {
+      padding-bottom: calc(70px + env(safe-area-inset-bottom, 12px));
+    }
+    .scroll-x {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .scroll-x::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
 </head>
 <body>
 <div id="root"></div>
 <script type="text/babel">
-const { useState, useEffect, useMemo } = React;
+const { useState, useEffect } = React;
 
-// ── Light Theme ──────────────────────────────────────────────────────────────
 const C = {
   bg:"#f8fafc", bgAlt:"#f1f5f9", card:"#ffffff", cardBorder:"#e2e8f0",
   text:"#1e293b", textMuted:"#64748b", textDim:"#94a3b8",
-  accent:"#6366f1", accentLight:"#4f46e5", accentBg:"#eef2ff",
-  green:"#16a34a", greenBg:"#f0fdf4", greenBorder:"#bbf7d0",
-  orange:"#d97706", orangeBg:"#fffbeb",
-  red:"#dc2626", redBg:"#fef2f2",
-  blue:"#2563eb", blueBg:"#eff6ff",
-  cyan:"#0891b2", cyanBg:"#ecfeff",
-  purple:"#7c3aed", purpleBg:"#f5f3ff",
-  shadow:"0 1px 3px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.04)",
+  accent:"#6366f1", accentBg:"#eef2ff",
+  green:"#16a34a", orange:"#d97706", red:"#dc2626",
+  blue:"#2563eb", cyan:"#0891b2", purple:"#7c3aed",
+  shadow:"0 1px 3px rgba(0,0,0,0.08)",
   shadowMd:"0 4px 12px rgba(0,0,0,0.08)",
   india:"#f97316", indiaBg:"#fff7ed",
   us:"#3b82f6", usBg:"#eff6ff",
+  uk:"#c41e3a", ukBg:"#fff1f2",
 };
 
-// ── Specializations Data ─────────────────────────────────────────────────────
-const SPECS = [
-  { id:"fm", name:"Family Medicine", icon:"👨‍⚕️", cat:"medical",
-    residency:"Family Medicine", resYears:3, fellowship:false,
-    fellowOptions:["Sports Medicine (1yr)","Geriatrics (1yr)","Palliative Care (1yr)"],
-    compet:"Low", lifestyle:"Excellent ⭐⭐⭐⭐⭐", hours:"40–50 hrs/wk",
-    salResident:"$60–70K/yr", salFellow:"$70–80K/yr", salAttending:"$220K–$280K",
-    desc:"Primary care for all ages. High demand nationwide, great work-life balance, broad scope.",
-    pros:["Flexible schedule & hours","Highest demand everywhere","Private practice friendly","Broad patient scope"],
-    cons:["Lower salary vs subspecialties","High admin/paperwork burden","Insurance hassles"] },
-
-  { id:"im", name:"Internal Medicine", icon:"🩺", cat:"medical",
-    residency:"Internal Medicine", resYears:3, fellowship:false,
-    fellowOptions:["Cardiology (3yr)","Gastroenterology (3yr)","Nephrology (2yr)","Pulm/Critical Care (2yr)","Heme-Onc (3yr)","Rheumatology (2yr)","Infectious Disease (2yr)","Endocrinology (2yr)"],
-    compet:"Medium", lifestyle:"Moderate ⭐⭐⭐", hours:"50–65 hrs/wk",
-    salResident:"$60–70K/yr", salFellow:"$72–85K/yr", salAttending:"$250K–$310K",
-    desc:"Adult medicine with 8+ subspecialty pathways. Intellectual rigor, strong research culture.",
-    pros:["Gateway to 8+ subspecialties","Strong research culture","Good fellowship options","Intellectual rigor"],
-    cons:["Long total training if subspecializing","High inpatient volume","Complex paperwork"] },
-
-  { id:"peds", name:"Pediatrics", icon:"👶", cat:"medical",
-    residency:"Pediatrics", resYears:3, fellowship:false,
-    fellowOptions:["Peds Cardiology (3yr)","Peds Critical Care (3yr)","Neonatology (3yr)","Peds Oncology (3yr)","Peds EM (3yr)"],
-    compet:"Low–Medium", lifestyle:"Good ⭐⭐⭐⭐", hours:"45–55 hrs/wk",
-    salResident:"$59–68K/yr", salFellow:"$70–80K/yr", salAttending:"$210K–$280K",
-    desc:"Medical care from newborn to young adults. Rewarding, family-friendly culture.",
-    pros:["Highly rewarding work","Great culture & teamwork","Strong fellowship options","Good lifestyle"],
-    cons:["Among lower physician salaries","Emotionally challenging","Requires resilience"] },
-
-  { id:"em", name:"Emergency Medicine", icon:"🚨", cat:"procedural",
-    residency:"Emergency Medicine", resYears:3, fellowship:false,
-    fellowOptions:["EMS Medicine (1yr)","Toxicology (2yr)","Critical Care (2yr)","Ultrasound (1yr)","Wilderness Med (1yr)"],
-    compet:"Medium", lifestyle:"Moderate ⭐⭐⭐", hours:"36–48 hrs/wk (shifts)",
-    salResident:"$62–72K/yr", salFellow:"$75–85K/yr", salAttending:"$330K–$420K",
-    desc:"Shift-based, no call, high-acuity. Immediate impact, high pay, true work-life separation.",
-    pros:["Shift work — no call schedule","High salary","Exciting variety","No patient continuity stress"],
-    cons:["Night/weekend/holiday shifts","High-stress environment","Emotional fatigue"] },
-
-  { id:"psych", name:"Psychiatry", icon:"🧠", cat:"medical",
-    residency:"Psychiatry", resYears:4, fellowship:false,
-    fellowOptions:["Child & Adolescent (2yr)","Forensic Psychiatry (1yr)","Addiction Medicine (1yr)","Consult-Liaison (1yr)"],
-    compet:"Low–Medium", lifestyle:"Excellent ⭐⭐⭐⭐⭐", hours:"40–50 hrs/wk",
-    salResident:"$61–70K/yr", salFellow:"$70–80K/yr", salAttending:"$270K–$380K",
-    desc:"Mental health medicine. Fastest-growing field. Telehealth-compatible, private practice friendly.",
-    pros:["Excellent lifestyle","Growing field — huge demand","Telehealth compatible","Private practice easy"],
-    cons:["Emotionally draining long-term","4-year residency","Lower procedure income"] },
-
-  { id:"obg", name:"OB/GYN", icon:"🌸", cat:"surgical",
-    residency:"OB/GYN", resYears:4, fellowship:false,
-    fellowOptions:["Maternal-Fetal Medicine (3yr)","Repro Endocrinology (3yr)","Gyn Oncology (4yr)","Urogynecology (3yr)"],
-    compet:"Medium–High", lifestyle:"Challenging ⭐⭐", hours:"55–70 hrs/wk",
-    salResident:"$61–71K/yr", salFellow:"$73–85K/yr", salAttending:"$300K–$420K",
-    desc:"Women's reproductive health combining medicine and surgery. Delivery calls unpredictable but deeply meaningful.",
-    pros:["Combines medicine + surgery","Life-changing work","Diverse clinical scope","Procedural income"],
-    cons:["Unpredictable delivery calls","High malpractice risk","Physically demanding"] },
-
-  { id:"gs", name:"General Surgery", icon:"🔪", cat:"surgical",
-    residency:"General Surgery", resYears:5, fellowship:false,
-    fellowOptions:["Colorectal (1yr)","Hepatobiliary (1yr)","Thoracic (2yr)","Vascular (2yr)","Trauma/Critical Care (2yr)","Surgical Oncology (2yr)"],
-    compet:"High", lifestyle:"Challenging ⭐⭐", hours:"60–80 hrs/wk",
-    salResident:"$63–74K/yr", salFellow:"$75–88K/yr", salAttending:"$350K–$520K",
-    desc:"Operative care for wide range of conditions. Gateway to surgical subspecialties. High impact.",
-    pros:["High salary","High-impact procedures","Subspecialty pathways","Respected field"],
-    cons:["5-year residency — longest","Very demanding lifestyle","High burnout risk"] },
-
-  { id:"anes", name:"Anesthesiology", icon:"💉", cat:"procedural",
-    residency:"Anesthesiology (1yr intern + 3yr CA)", resYears:4, fellowship:false,
-    fellowOptions:["Cardiac Anesthesia (1yr)","Peds Anesthesia (1yr)","Pain Medicine (1yr)","Critical Care (1yr)","Regional Anesthesia (1yr)"],
-    compet:"Medium–High", lifestyle:"Good ⭐⭐⭐⭐", hours:"45–60 hrs/wk",
-    salResident:"$62–72K/yr", salFellow:"$75–88K/yr", salAttending:"$380K–$520K",
-    desc:"Perioperative care and pain management. Procedure-focused, high salary, schedule flexibility.",
-    pros:["Top-tier salary","Procedure-focused","Schedule flexibility","OR teamwork"],
-    cons:["High-stakes decisions","OR schedule dependent","CRNA scope expanding"] },
-
-  { id:"rad", name:"Radiology", icon:"🔬", cat:"procedural",
-    residency:"Diagnostic Radiology (1yr intern + 4yr)", resYears:5, fellowship:true,
-    fellowOptions:["Neuroradiology (1yr)","Interventional Radiology (2yr)","Musculoskeletal (1yr)","Breast Imaging (1yr)","Body Imaging (1yr)"],
-    compet:"High", lifestyle:"Excellent ⭐⭐⭐⭐⭐", hours:"45–55 hrs/wk",
-    salResident:"$63–73K/yr", salFellow:"$75–88K/yr", salAttending:"$400K–$560K",
-    desc:"Image interpretation and interventional procedures. Best combo of lifestyle, salary, and flexibility.",
-    pros:["Top salary","Excellent lifestyle","Teleradiology option","No nights possible"],
-    cons:["5yr residency + fellowship required","Competitive match","AI disruption concerns"] },
-
-  { id:"derm", name:"Dermatology", icon:"✨", cat:"procedural",
-    residency:"Dermatology (1yr intern + 3yr)", resYears:4, fellowship:false,
-    fellowOptions:["Mohs Surgery (1yr)","Cosmetic/Procedural (1yr)","Peds Dermatology (1yr)"],
-    compet:"Very High 🔥", lifestyle:"Excellent ⭐⭐⭐⭐⭐", hours:"40–50 hrs/wk",
-    salResident:"$62–71K/yr", salFellow:"$74–85K/yr", salAttending:"$400K–$520K",
-    desc:"Skin, hair, nails — medical and cosmetic. Hardest to match but best lifestyle in medicine.",
-    pros:["#1 lifestyle in medicine","High salary","No night call","Cosmetic side income","Private practice"],
-    cons:["Hardest specialty to match","Need research/publications","Very few spots nationally"] },
-
-  { id:"ortho", name:"Orthopedic Surgery", icon:"🦴", cat:"surgical",
-    residency:"Orthopedic Surgery", resYears:5, fellowship:true,
-    fellowOptions:["Sports Medicine (1yr)","Spine (1yr)","Joint Replacement (1yr)","Peds Ortho (1yr)","Hand Surgery (1yr)","Trauma (1yr)"],
-    compet:"Very High 🔥", lifestyle:"Moderate ⭐⭐⭐", hours:"55–70 hrs/wk",
-    salResident:"$64–75K/yr", salFellow:"$75–90K/yr", salAttending:"$500K–$700K",
-    desc:"Bones, joints, muscles, tendons. High-impact procedures, active patients, excellent compensation.",
-    pros:["Top-tier salary","High-impact surgeries","Active lifestyle patients","Strong demand"],
-    cons:["Very competitive match","Physically demanding","High malpractice exposure"] },
-
-  { id:"nsurg", name:"Neurosurgery", icon:"🧬", cat:"surgical",
-    residency:"Neurosurgery", resYears:7, fellowship:false,
-    fellowOptions:["Spine (1yr)","Skull Base (1yr)","Peds Neurosurgery (1yr)","Cerebrovascular (1yr)"],
-    compet:"Extremely High 🔥🔥", lifestyle:"Very Demanding ⭐", hours:"70–90 hrs/wk",
-    salResident:"$65–76K/yr", salFellow:"$80–95K/yr", salAttending:"$700K–$1,100K",
-    desc:"Highest-stakes surgery in medicine. 7-year residency. Brain, spine, peripheral nerves.",
-    pros:["Highest physician salary","Cutting-edge procedures","Life-changing impact","Most respected specialty"],
-    cons:["Longest training (7 years)","Most competitive","Extreme demands","Highest burnout risk"] },
-];
-
-// ── Cost & Income Data ───────────────────────────────────────────────────────
-const costIncome = {
-  india: [
-    { stage:"Class 9–10 (Public School)", invest:"$300–$800", income:"$0", notes:"Books, NEET study materials" },
-    { stage:"Class 11–12 + NEET Coaching", invest:"$1,500–$5,000", income:"$0", notes:"Allen/Aakash coaching fees, study materials" },
-    { stage:"MBBS (Govt College) 5.5 yrs", invest:"$18,000–$42,000", income:"$0", notes:"Tuition $1,800–$4,500/yr + living $1,500–$3,000/yr" },
-    { stage:"USMLE Step 1 & Step 2 CK", invest:"$6,000–$10,000", income:"$0", notes:"Exam fees ~$2,250, UWorld/prep ~$2,000, USCE travel ~$5,000" },
-    { stage:"Residency (PGY-1 to PGY-3)", invest:"$0", income:"$185K–$215K total", notes:"PGY-1: $60–65K | PGY-2: $63–68K | PGY-3: $65–72K" },
-    { stage:"Attending Physician", invest:"$0", income:"$220K–$1.1M/yr", notes:"Varies by specialty — see Specializations tab" },
-  ],
-  us: [
-    { stage:"High School (Public, Grade 9–12)", invest:"$3,000–$6,000", income:"$0", notes:"SAT/ACT prep, AP exam fees ($96/exam), college app fees" },
-    { stage:"Pre-Med Undergrad (4 yrs)", invest:"$85K–$130K (in-state)\n$220K–$300K (private)", income:"$0–$15K", notes:"In-state tuition + room/board; MCAT ~$2K; Med school apps ~$5K; some research stipends" },
-    { stage:"Medical School (4 yrs)", invest:"$160K–$220K (public)\n$240K–$300K (private)", income:"$0–$10K", notes:"Most students take loans. Some research stipends in MS3–MS4." },
-    { stage:"Residency (PGY-1 to PGY-3)", invest:"$0", income:"$185K–$215K total", notes:"PGY-1: $60–65K | PGY-2: $63–68K | PGY-3: $65–72K" },
-    { stage:"Attending Physician", invest:"$0", income:"$220K–$1.1M/yr", notes:"Varies by specialty — see Specializations tab" },
-  ],
-};
-
-// ── Pathway Data (India) ─────────────────────────────────────────────────────
-const indiaPath = {
-  id:"india", title:"India MBBS → USMLE → US Residency", shortTitle:"India MBBS", color:C.india, bg:C.indiaBg, icon:"🇮🇳",
-  whatMatters:["NEET UG score (only entry to govt MBBS — target 650+/720)","Strong PCB foundation: Physics, Chemistry, Biology","MBBS academic performance & clinical rotations","USMLE Step 1 score (target 240+) — single biggest factor for IMG match","USMLE Step 2 CK score (target 250+)","US Clinical Experience (USCE) — observerships, externships at US hospitals","Research publications & LORs from US attending physicians","ECFMG certification before applying to residency"],
-  stages:[
-    { name:"High School Class 9–12", short:"Class 9–12", years:"Yr 1–4", color:C.purple, icon:"📚",
-      desc:"Master PCB and crack NEET UG — the sole gateway to government MBBS.",
-      cost:"$2K–$6K total", milestones:["95%+ Class 10 & 12 Boards","NEET UG 650+/720","AIR within top 5,000","Admitted to top Govt Medical College"],
-      years_detail:[
-        { year:"Class 9", focus:"Foundation: NCERT Science + daily study habits",
-          subjects:["Physics fundamentals","Chemistry basics","Biology (cell, anatomy)","Mathematics","English"],
-          q:[{q:"Q1 Apr–Jun",g:["Start NCERT Class 9 Science Ch 1–5","Build 2–3 hr/day study habit","Join science club or NEET awareness group","Practice 50 MCQs/week"]},{q:"Q2 Jul–Sep",g:["Physics: Motion, Force, Gravitation","Chemistry: Atoms, Molecules","Biology: Tissues, Diversity","100+ MCQs per subject per month"]},{q:"Q3 Oct–Dec",g:["Physics: Work & Energy, Sound","Chemistry: Chemical reactions intro","Biology: Life Processes intro","Baseline mock test — note weak areas"]},{q:"Q4 Jan–Mar",g:["Complete Class 9 NCERT fully","90%+ in school Science exams","Start Class 10 topics early","Begin reading medicine/biology articles"]}],
-          kpis:["90%+ in Science & Math","NCERT complete","2–3 hr daily study routine","100+ MCQs/month"],
-          weekly:{mf:"School + 2.5 hrs study (Physics 1hr, Chem 1hr, Bio 30min)",sat:"3 hrs revision + 50 MCQ practice",sun:"2 hrs: doubt clearing + science articles"} },
-        { year:"Class 10", focus:"Board excellence + lay NEET foundation",
-          subjects:["Physics (Light, Electricity)","Chemistry (Carbon, Acids)","Biology (Life Processes, Heredity)","Mathematics"],
-          q:[{q:"Q1 Apr–Jun",g:["NCERT Class 10 Science immediately","Physics: Electricity, Magnetic Effects","Biology: Life Processes, Control & Coordination","50% syllabus done by June"]},{q:"Q2 Jul–Sep",g:["Chemistry: Carbon compounds, Periodic Table","Biology: Reproduction, Heredity & Evolution","Physics: Reflection & Refraction","Weekly mock tests begin"]},{q:"Q3 Oct–Dec",g:["Full syllabus revision","Solve 5 yrs previous board papers","95%+ in pre-boards","Research NEET coaching options (Allen, Aakash, FIITJEE)"]},{q:"Q4 Jan–Mar",g:["Board exam intensive revision","Target: 95%+ Boards","Enroll in NEET coaching","Start Class 11 PCB in March"]}],
-          kpis:["95%+ Class 10 Board Exams","Top 10% in school","NEET coaching enrolled","Strong MCQ speed"],
-          weekly:{mf:"School + 3 hrs study (PCB + Math equal split)",sat:"4 hrs: Mock test + analysis",sun:"2 hrs: Revision + error log"} },
-        { year:"Class 11", focus:"NEET syllabus deep dive — most critical year",
-          subjects:["Physics (Mechanics, Thermo, Waves)","Chemistry (Physical, Organic, Inorganic)","Biology (Botany & Zoology — NCERT is bible)"],
-          q:[{q:"Q1 Apr–Jun",g:["Physics: Units, Kinematics, Laws of Motion","Chemistry: Atomic Structure, Chemical Bonding","Biology: Cell Biology, Biomolecules, Cell Division","Coaching classes — 100% attendance"]},{q:"Q2 Jul–Sep",g:["Physics: Work/Energy, Rotational Motion, Gravitation","Chemistry: Thermodynamics, Equilibrium, Redox","Biology: Plant Anatomy, Morphology, Animal Tissues","1,000+ MCQs across all subjects"]},{q:"Q3 Oct–Dec",g:["Physics: Kinetic Theory, Oscillations","Chemistry: Organic basics, s-block & p-block","Biology: Human Physiology (Digestion, Breathing)","First full NEET mock — target 400+/720"]},{q:"Q4 Jan–Mar",g:["Complete 100% Class 11 NEET syllabus","Biology: Neural Control, Locomotion, Excretion","Revise entire Class 11 once more","Score 550+/720 in full-length mocks"]}],
-          kpis:["100% Class 11 NEET syllabus","550+/720 in full mocks","NCERT Biology read 3× through","2,000+ MCQs solved","85%+ school exams"],
-          weekly:{mf:"School + Coaching + 4–5 hrs self-study daily",sat:"6 hrs: Full subject test + deep analysis",sun:"4 hrs: Weak topics + NCERT re-read"} },
-        { year:"Class 12", focus:"Boards + NEET — peak performance year",
-          subjects:["Physics (Electrostatics, Optics, Modern)","Chemistry (Solutions, Electrochemistry, Organic rxns)","Biology (Genetics, Evolution, Ecology, Biotech)"],
-          q:[{q:"Q1 Apr–Jun",g:["Physics: Electrostatics, Current Electricity, EMI","Chemistry: Solutions, Electrochemistry, Kinetics","Biology: Reproduction, Genetics — NCERT line by line","NEET mock every 2 weeks — target 580+"]},{q:"Q2 Jul–Sep",g:["Physics: Optics, Dual Nature, Atoms & Nuclei","Chemistry: Organic reactions (Alcohols, Amines, Polymers)","Biology: Evolution, Ecology, Biotechnology","Complete Class 12 syllabus — target 620+/720"]},{q:"Q3 Oct–Dec",g:["FULL revision Class 11 + 12 combined","Solve 10 years NEET previous papers","Board exam prep — score 95%+ in pre-boards","Target 650+/720 in full mocks"]},{q:"Q4 Jan–Mar",g:["Board exams — score 95%+","Final NEET revision: focus weak areas","One full mock every 3 days","NEET exam (May) — Target: 650+/720"]}],
-          kpis:["NEET Score 650+/720","95%+ Class 12 Boards","AIR top 5,000","Govt Medical College admission"],
-          weekly:{mf:"5–6 hrs intense study daily (PCB rotation)",sat:"Full NEET mock (3.5 hrs) + 2 hrs analysis",sun:"4 hrs: Revision + NCERT Biology"} },
-      ] },
-    { name:"MBBS in India (5.5 yrs)", short:"MBBS", years:"Yr 5–9.5", color:C.orange, icon:"🏥",
-      desc:"Complete MBBS while building USMLE foundation alongside — dual-track strategy.",
-      cost:"$18K–$42K + $6K–$10K USMLE prep", milestones:["MBBS degree from top govt college","USMLE Step 1: 240+","USMLE Step 2 CK: 250+","ECFMG Certified","3+ US Clinical Experiences","2+ LORs from US physicians"],
-      years_detail:[
-        { year:"1st Year MBBS (Yr 5)", focus:"Pre-clinical sciences + USMLE foundation",
-          subjects:["Anatomy","Physiology","Biochemistry","USMLE: First Aid, Pathoma (start)"],
-          q:[{q:"Q1",g:["Adapt to medical school pace","Anatomy dissections — master upper limb","Begin First Aid annotations alongside lectures","Join a study group for USMLE resources"]},{q:"Q2",g:["Physiology: Cardiovascular & Respiratory","Biochemistry: Metabolism pathways","Start Anki (AnKing deck) — 200+ cards/day","Pathoma Ch 1–3: General Pathology"]},{q:"Q3",g:["Anatomy: Thorax, Abdomen","Complete Physiology organ systems","Pathoma: continue systematically","University internal exams — 65%+"]},{q:"Q4",g:["Complete 1st year syllabus","Pass university exams with distinction","First Aid: 30% annotated","Identify research mentors"]}],
-          kpis:["Pass all 1st year exams","30% of First Aid done","Anki streak 200+ days","Research mentor identified"],
-          weekly:{mf:"College 8am–4pm + 3 hrs self-study + 30 min USMLE",sat:"4 hrs: First Aid + Pathoma videos",sun:"2 hrs: Anki review + rest"} },
-        { year:"2nd Year MBBS (Yr 6)", focus:"Para-clinical + accelerate USMLE Step 1 prep",
-          subjects:["Pathology","Pharmacology","Microbiology","Forensic Medicine","USMLE: UWorld begins"],
-          q:[{q:"Q1",g:["Pathology: General path, Inflammation, Neoplasia","Pharmacology: Autonomic, Cardiovascular drugs","Pathoma — complete General Pathology","Begin UWorld subject-wise blocks"]},{q:"Q2",g:["Microbiology: Bacteriology, Virology","Sketchy Micro + Pharm videos","UWorld: 500+ questions done","First Aid: 60% annotated"]},{q:"Q3",g:["Pathology: Systemic Pathology","Forensic Medicine basics","Research: start a case report/research project","UWorld: 1,000+ questions"]},{q:"Q4",g:["Pass 2nd year university exams (60%+)","First Aid: Complete first full pass","Submit research abstract to conference","Plan USMLE Step 1 timeline"]}],
-          kpis:["Pass 2nd year exams 60%+","First Aid 1 full pass","UWorld 1,000+ Qs done","Research project started"],
-          weekly:{mf:"College + 3 hrs MBBS + 1.5 hrs USMLE daily",sat:"5 hrs: UWorld blocks + detailed review",sun:"3 hrs: Anki + Pathoma + rest"} },
-        { year:"3rd Year MBBS (Yr 7–8)", focus:"Clinical rotations + TAKE USMLE Step 1",
-          subjects:["Medicine","Surgery","OBG","Pediatrics","ENT","Ophthalmology","USMLE Step 1 EXAM"],
-          q:[{q:"Q1–Q2",g:["Clinical postings: Medicine & Surgery wards","Complete UWorld Step 1 first pass","NBME self-assessments — target 230+","Apply for US observerships/externships"]},{q:"Q3–Q4",g:["OBG & Pediatrics rotations","Second pass: First Aid + UWorld incorrects","USMLE Step 1 EXAM — Target: 240+","Secure 2 US clinical experience positions (USCE)"]},{q:"Q5–Q6",g:["ENT & Ophthalmology rotations","Start USMLE Step 2 CK prep","UWorld CK: begin systematically","US observership/externship (attend in person)"]},{q:"Q7–Q8",g:["Complete 3rd year rotations + pass exams","Step 2 CK UWorld: 40% done","Request LORs from US attending physicians","Research paper: aim for publication"]}],
-          kpis:["USMLE Step 1: 240+","Pass all rotation exams","2+ US clinical experiences (USCE)","2+ LORs from US physicians"],
-          weekly:{mf:"Hospital 8am–3pm + 3 hrs USMLE study",sat:"5 hrs: UWorld + First Aid revision",sun:"3 hrs: Research writing + Anki"} },
-        { year:"Internship (Yr 9–9.5)", focus:"USMLE Step 2 CK + Residency applications",
-          subjects:["All-dept clinical rotations","USMLE Step 2 CK","ERAS application","Residency interviews"],
-          q:[{q:"Q1–Q2",g:["Rotations: Medicine, Surgery, OBG, Pediatrics","Complete UWorld Step 2 CK","USMLE Step 2 CK EXAM — Target: 250+","ECFMG certification — apply early"]},{q:"Q3–Q4",g:["Continue internship rotations","ERAS application (opens Sept)","Personal Statement + CV — get reviewed by mentors","Apply to programs (Sept–Oct); Interviews (Nov–Feb)","MATCH DAY — secure residency!"]}],
-          kpis:["USMLE Step 2 CK: 250+","ECFMG Certified","MBBS degree complete","US Residency Match","3+ strong US LORs"],
-          weekly:{mf:"Internship + 2–3 hrs Step 2 CK or application",sat:"4 hrs: Essays + interview prep",sun:"Rest + light review"} },
-      ] },
-    { name:"US Residency (3 yrs)", short:"Residency", years:"Yr 10–13", color:C.green, icon:"⚕️",
-      desc:"Clinical specialty training in the US — earn $60–72K/yr while becoming an expert.",
-      cost:"$0 (paid position)", milestones:["USMLE Step 3 Passed","Board Certified","Licensed in US","Attending Physician — Dream achieved!"],
-      years_detail:[
-        { year:"Residency PGY-1 to PGY-3", focus:"Specialty training + earn salary + board certification",
-          subjects:["Specialty clinical training","USMLE Step 3","Board certification prep","Research & publications"],
-          q:[{q:"PGY-1 (Intern Year)",g:["Adapt to US healthcare system","Build clinical independence fast","Pass USMLE Step 3 (Step 3 fee: ~$895)","Network with attendings — build your reputation"]},{q:"PGY-2",g:["Increasing autonomy in patient care","Teach medical students / junior residents","Begin publishing research","Attend specialty conferences"]},{q:"PGY-3 (Final Year)",g:["Board certification examination","Fellowship applications (if subspecializing)","Job search or private practice planning","Graduate — BOARD-CERTIFIED PHYSICIAN!"]}],
-          kpis:["USMLE Step 3 Passed","Board Certified in specialty","Ready for independent practice","Research publications"],
-          weekly:{mf:"Hospital: 60–80 hrs/week",sat:"Study for boards / research writing",sun:"Rest & recovery (critical!)"} },
-      ] },
-  ],
-};
-
-// ── Pathway Data (US) ─────────────────────────────────────────────────────────
-const usPath = {
-  id:"us", title:"US Pre-Med → MD/DO → Residency", shortTitle:"US Pre-Med", color:C.us, bg:C.usBg, icon:"🇺🇸",
-  whatMatters:["High School GPA: 3.9+ unweighted — every grade from 9th counts","SAT 1500+ or ACT 34+ — test prep starts in Grade 10","AP courses: Bio, Chem, Physics, Calculus, English — score 4–5","Clinical experience: 500+ hours volunteering + 100+ hours shadowing","College GPA: 3.7+ overall, 3.7+ science GPA (the 'sGPA')","MCAT: 515+ (520+ for T20 schools) — single biggest med school factor","Research: 1+ publications or significant research experience","Extracurriculars: leadership + meaningful community service","Letters of Rec: 3 science professors + 1–2 physicians","Personal Statement: compelling narrative tying everything together"],
-  stages:[
-    { name:"High School Grade 9–12", short:"Grade 9–12", years:"Yr 1–4", color:C.purple, icon:"📚",
-      desc:"Build a stellar academic + extracurricular profile to get into a top pre-med university.",
-      cost:"$3K–$6K total (public school)", milestones:["3.9+ unweighted GPA","SAT 1500+ / ACT 34+","8+ AP exams scored 4–5","Admitted to Top 30 US University","1,000+ volunteer hours","Research exposure"],
-      years_detail:[
-        { year:"Grade 9", focus:"Establish 4.0 GPA, explore interests, start extracurriculars",
-          subjects:["Honors Biology","Algebra II / Geometry","English 9","World History","Foreign Language"],
-          q:[{q:"Q1 Aug–Oct",g:["All A's from Day 1 — GPA counts from Grade 9","Join Science Club, Volunteer org, Student Gov","Start community service at local hospital (2 hrs/wk)","Build strong teacher relationships (future LOR writers)"]},{q:"Q2 Nov–Jan",g:["Maintain 4.0 GPA","Increase volunteering hours consistently","Explore competitions: Science Olympiad, HOSA","Read books on medicine and biology"]},{q:"Q3 Feb–Apr",g:["Aim for Honors/AP placement for Grade 10","Science fair with biology/health topic","50+ community service hours by year end","Research AP Biology for Grade 10"]},{q:"Q4 May–Jul",g:["Finish Grade 9: 4.0 unweighted GPA","Summer: 100 hrs hospital volunteering","Summer: Science enrichment program/camp","Register for AP Biology or AP Chemistry Grade 10"]}],
-          kpis:["4.0 unweighted GPA","100+ community service hours","2–3 active extracurriculars","Hospital volunteering started"],
-          weekly:{mf:"School + 2 hrs homework + 1 hr extracurricular",sat:"3 hrs: volunteering or club activities",sun:"2 hrs: reading + rest"} },
-        { year:"Grade 10", focus:"AP courses begin — ramp up academics and extracurriculars",
-          subjects:["AP Biology","Honors Chemistry","Pre-Calculus","AP World History or AP English","Foreign Language II"],
-          q:[{q:"Q1 Aug–Oct",g:["AP Biology — study for score 5 on AP exam","Take PSAT — establish baseline","Find physician mentor for shadowing (2–4 hrs/month)","Step up to leadership role in one club"]},{q:"Q2 Nov–Jan",g:["PSAT results → plan SAT/ACT prep","Maintain 4.0 GPA despite AP load","200+ volunteer hours cumulative","Begin Khan Academy SAT prep (light)"]},{q:"Q3 Feb–Apr",g:["Science Olympiad / HOSA competitions","Apply for summer research programs (NIH, university labs)","AP exam prep intensifies (Bio → target 5)","Start building college list"]},{q:"Q4 May–Jul",g:["AP Exams — Score 5 on AP Biology","Summer: University research internship","Summer: Continue clinical volunteering","SAT/ACT serious prep begins"]}],
-          kpis:["4.0+ weighted GPA","AP Biology: Score 5","PSAT 1300+","200+ volunteer hours","20+ shadowing hrs","Leadership in 1 club"],
-          weekly:{mf:"School + 2.5 hrs study + extracurriculars",sat:"3 hrs: SAT prep + volunteering",sun:"2 hrs: AP study + bi-weekly shadowing"} },
-        { year:"Grade 11", focus:"THE most critical HS year — peak academics + SAT/ACT",
-          subjects:["AP Chemistry","AP Calculus AB/BC","AP English Language","AP Physics 1","Foreign Language III/AP"],
-          q:[{q:"Q1 Aug–Oct",g:["SAT/ACT first attempt — target 1500+/34+","All A's in all AP courses","President/VP of a club","Continue research — aim for publication"]},{q:"Q2 Nov–Jan",g:["Retake SAT/ACT if needed (target 1550+/35+)","Maintain 3.9+ cumulative unweighted GPA","College visits — 5–8 target schools","Request teacher LORs early"]},{q:"Q3 Feb–Apr",g:["AP exam prep: Chem, Calc, Physics, English","Finalize college list (15–20 schools)","Research + clinical hours continue","Start Common App essay drafts"]},{q:"Q4 May–Jul",g:["AP Exams — 4–5 on all","Summer: Finalize college essays","Summer: Research — submit for publication","500+ total volunteer hours"]}],
-          kpis:["SAT 1500+ / ACT 34+","3.9+ unweighted GPA","4–5 AP courses scored 4–5","Research submitted","500+ volunteer hrs","50+ shadowing hrs","Leadership in 2+ orgs"],
-          weekly:{mf:"School + 3–4 hrs study + leadership activities",sat:"4 hrs: SAT prep or essay writing + volunteering",sun:"3 hrs: Research + college app work"} },
-        { year:"Grade 12", focus:"College applications — maintain momentum, no senioritis",
-          subjects:["AP Physics C / AP Bio II","AP Calculus BC","AP Literature","Science electives","AP Language IV"],
-          q:[{q:"Q1 Aug–Oct",g:["Early Decision/Action apps (Nov 1 deadline)","Common App essay finalized + supplements","All A's — no senioritis!","All extracurriculars at peak intensity"]},{q:"Q2 Nov–Jan",g:["Regular Decision apps submitted (Jan 1)","FAFSA + CSS Profile financial aid","Continue volunteering + research","College interview prep"]},{q:"Q3 Feb–Apr",g:["Acceptance decisions arrive (Mar–Apr)","Compare financial aid packages","Commit to best pre-med school by May 1","AP exam prep"]},{q:"Q4 May–Jul",g:["AP Exams — finish strong","Graduate with honors","Summer: pre-med orientation + prep","Celebrate!"]}],
-          kpis:["Admitted to Top 30 pre-med university","3.9+ final GPA","SAT 1500+ / ACT 34+","8+ APs scored 4–5","1,000+ service hrs","Research published"],
-          weekly:{mf:"School + 2 hrs study + 2 hrs application work",sat:"4 hrs: Essays/supplements + volunteering",sun:"3 hrs: Interview prep + rest"} },
-      ] },
-    { name:"Undergrad Pre-Med (4 yrs)", short:"Pre-Med", years:"Yr 5–8", color:C.orange, icon:"🎓",
-      desc:"Complete pre-med requirements, build research + clinical portfolio, and crush the MCAT.",
-      cost:"$85K–$130K (in-state) · $220K–$300K (private)", milestones:["3.7+ Science GPA / 3.8+ Overall GPA","MCAT 515+ (520+ for T20)","1,000+ Clinical Hours","Research publication","Accepted to US Medical School"],
-      years_detail:[
-        { year:"Freshman Year (Yr 5)", focus:"Pre-med prerequisites + find research lab",
-          subjects:["General Chemistry I & II","Calculus I / Statistics","Biology I & II","English Composition","Freshman Seminar"],
-          q:[{q:"Q1 Fall First Half",g:["General Chemistry I — aim for A","Biology I — aim for A","Join pre-med club + volunteer org","Email 10 professors to find research lab"]},{q:"Q2 Fall Second Half",g:["Maintain 3.8+ GPA","Start hospital volunteering (3–5 hrs/wk)","Secure research lab position for spring","Attend professor office hours weekly"]},{q:"Q3 Spring First Half",g:["General Chemistry II — aim for A","Biology II — aim for A","Research lab: 5–10 hrs/wk","100+ clinical hours by summer"]},{q:"Q4 Spring + Summer",g:["Finish freshman year with 3.8+ GPA","Summer: SURP/REU full-time research","Summer: Continue clinical volunteering","Consider EMT certification"]}],
-          kpis:["3.8+ GPA (science and overall)","Research lab secured","100+ clinical volunteer hrs","Pre-med club active"],
-          weekly:{mf:"Classes + 3 hrs study + 5 hrs research/wk",sat:"4 hrs: Study + volunteering",sun:"2 hrs: Light review + rest"} },
-        { year:"Sophomore Year (Yr 6)", focus:"Organic Chemistry + clinical ramp-up",
-          subjects:["Organic Chemistry I & II","Physics I","Genetics/Cell Biology","Psychology/Sociology (MCAT)","Statistics"],
-          q:[{q:"Q1 Fall",g:["Organic Chemistry I — AIM FOR A (weed-out course)","Physics I — strong performance","Research: aim for poster presentation","Clinical: 5 hrs/wk minimum"]},{q:"Q2 Fall cont.",g:["Maintain 3.7+ science GPA","Leadership role in pre-med org","Physician shadowing: explore 2 specialties","Start MCAT study plan outline"]},{q:"Q3 Spring",g:["Organic Chemistry II — aim for A","Psych/Soc — MCAT content, easy A","Research paper — co-authorship goal","300+ clinical hours total"]},{q:"Q4 Spring + Summer",g:["End sophomore year: 3.7+ sGPA","Summer: MCAT content review begins (Kaplan/Princeton)","Summer: Research intensively","Meaningful paid/volunteer clinical work"]}],
-          kpis:["3.7+ sGPA, 3.8+ overall","Organic Chem A or A-","300+ clinical hrs","Research poster/presentation","Leadership in 1+ org"],
-          weekly:{mf:"Classes + 4 hrs study + 8 hrs research/clinical/wk",sat:"5 hrs: Orgo practice + clinical shift",sun:"3 hrs: Review + MCAT content start"} },
-        { year:"Junior Year (Yr 7)", focus:"MCAT YEAR — most critical pre-med year",
-          subjects:["Biochemistry","Physics II","Upper-level bio electives","MCAT prep (intensive)","Humanities electives"],
-          q:[{q:"Q1 Fall",g:["Biochemistry — A grade (huge MCAT weight)","Physics II — complete","Begin structured MCAT content review","Research manuscript — submit for publication"]},{q:"Q2 Fall + Winter",g:["MCAT full-length practice tests begin","Target 510+ on first full-length","Complete all pre-med prerequisites","Request 4–5 LORs (3 science, 1–2 non-science)"]},{q:"Q3 Spring",g:["INTENSIVE MCAT prep: 20–30 hrs/wk","Take MCAT (March–May) — Target: 515+","AMCAS personal statement drafts","If <512: consider retake (513–514 is borderline)"]},{q:"Q4 Spring + Summer",g:["AMCAS opens (May 1) — SUBMIT JUNE 1!","Secondary essays: pre-write for 20–30 target schools","Continue clinical + research hours","AAMC school list tool — final selection"]}],
-          kpis:["MCAT 515+ (520+ for T20)","3.7+ sGPA, 3.8+ overall","Research publication","500+ clinical hrs, 100+ shadowing hrs","4–5 strong LORs submitted"],
-          weekly:{mf:"Classes + MCAT 4–5 hrs daily (spring intense)",sat:"Full 7.5-hr MCAT practice test",sun:"3 hrs: MCAT analysis + application writing"} },
-        { year:"Senior Year (Yr 8)", focus:"Interview season + accept offer + finish strong",
-          subjects:["Upper-level electives","Thesis/Capstone","Interview prep","Continued clinical work"],
-          q:[{q:"Q1 Fall",g:["Secondary applications submitted (July–Aug before)","Med school interviews: Sept–Feb","MMI + traditional interview practice","Maintain GPA — no senioritis allowed!"]},{q:"Q2 Fall cont.",g:["10–20 residency interviews — travel intensively","Thank-you notes to each interviewer","Update programs on new achievements","Gap year plan if needed"]},{q:"Q3 Spring",g:["Acceptances arrive (March–April)","Compare schools + financial aid","Commit by April 30","Complete senior thesis"]},{q:"Q4 Spring + Summer",g:["Graduate with honors!","Summer: Rest + med school prep","White coat ceremony — you're a physician-in-training!"]}],
-          kpis:["Accepted to medical school (T30 ideally)","3.7+ sGPA final","MCAT 515+","1,000+ clinical hrs","Strong interview performance"],
-          weekly:{mf:"Classes + interview prep + applications",sat:"Interview travel or volunteering",sun:"Rest + light study"} },
-      ] },
-    { name:"Medical School (4 yrs)", short:"Med School", years:"Yr 9–12", color:C.green, icon:"🏥",
-      desc:"Complete MD/DO degree — 2 pre-clinical years + 2 clinical years of rotations.",
-      cost:"$160K–$300K (most take loans)", milestones:["USMLE Step 1: Pass","USMLE Step 2 CK: 250+","Honors in Core Clerkships","Matched into Residency","MD/DO Degree Earned"],
-      years_detail:[
-        { year:"MS1 (Yr 9)", focus:"Pre-clinical foundations — survive and thrive",
-          subjects:["Anatomy & Histology","Biochemistry","Physiology","Neuroscience","Behavioral Science"],
-          q:[{q:"Q1–Q2",g:["Master pre-clinical coursework — aim for Honors","Find winning study method: Anki + Sketchy + B&B videos","Start Step 1 prep alongside curriculum","Join 1–2 interest groups (Surgery Interest, Primary Care, etc.)"]},{q:"Q3–Q4",g:["Complete first-year courses","Step 1 prep: 30% of First Aid done","Clinical skills begin","Summer: Research project or global health elective"]}],
-          kpis:["Pass all courses / Honors","30% Step 1 done","Research started","Anki streak 300+ days"],
-          weekly:{mf:"Lectures 8am–12pm + 6–8 hrs self-study daily",sat:"6 hrs: Board prep + Anki",sun:"4 hrs: Review + rest"} },
-        { year:"MS2 (Yr 10)", focus:"Pre-clinical completion + USMLE Step 1 EXAM",
-          subjects:["Pathology","Pharmacology","Microbiology/Immunology","USMLE Step 1 dedicated prep"],
-          q:[{q:"Q1–Q2",g:["Pathology + Pharmacology mastery","UWorld Step 1: complete systematically","NBME practice exams — track progress toward 240+","Research: aim for publication"]},{q:"Q3–Q4",g:["Dedicated Step 1 prep block (6–8 weeks)","USMLE Step 1 EXAM — Pass (now Pass/Fail since 2022)","Begin clinical clerkship rotations","Note: High Step 2 CK score now matters more for competitive specialties"]}],
-          kpis:["USMLE Step 1: Pass","Strong pre-clinical evaluations","Research in progress","Ready for rotations"],
-          weekly:{mf:"Lectures + 8–10 hrs during dedicated period",sat:"Full NBME practice test + review",sun:"5 hrs study + rest"} },
-        { year:"MS3 (Yr 11)", focus:"Core clerkships — prove yourself clinically",
-          subjects:["Internal Medicine (8–12 wks)","Surgery (8–12 wks)","Pediatrics (6–8 wks)","OB/GYN (6 wks)","Psychiatry (6 wks)","Family Medicine (6 wks)"],
-          q:[{q:"Q1–Q2",g:["Excel in all clerkships — aim for Honors","Strong evaluations from attendings (critical for LORs)","USMLE Step 2 CK prep alongside rotations","Shelf exams: above average in each"]},{q:"Q3–Q4",g:["Complete core rotations","USMLE Step 2 CK EXAM — Target: 250+","Away rotations at target residency programs","Research: present at national conference"]}],
-          kpis:["Honors in 3+ clerkships","USMLE Step 2 CK: 250+","Strong evaluations","Away rotations done"],
-          weekly:{mf:"Hospital 5am–6pm + 2–3 hrs study",sat:"4 hrs: Shelf exam + Step 2 CK prep",sun:"Rest + light review"} },
-        { year:"MS4 (Yr 12)", focus:"MATCH — the culmination of your medical career",
-          subjects:["Sub-internships","Elective rotations","ERAS application","Interview season"],
-          q:[{q:"Q1–Q2",g:["Sub-internship in desired specialty — perform like an intern","ERAS application submitted (September)","Personal statement + CV polished","Interview season: Oct–Feb — travel extensively"]},{q:"Q3–Q4",g:["Complete 15–20 residency interviews","Rank Order List submitted (February)","MATCH DAY (March) 🎉","Graduate medical school — DOCTOR!"]}],
-          kpis:["Strong ERAS application","15+ interviews","Matched at desired program","MD/DO earned"],
-          weekly:{mf:"Rotations + interview travel",sat:"Application work + interview prep",sun:"Rest"} },
-      ] },
-    { name:"US Residency (3 yrs)", short:"Residency", years:"Yr 13–16", color:C.cyan, icon:"⚕️",
-      desc:"Specialty training — earn $60–72K/yr while becoming a board-certified physician.",
-      cost:"$0 (salaried position)", milestones:["USMLE Step 3 Passed","Board Certified","Licensed Physician","Dream Achieved!"],
-      years_detail:[
-        { year:"Residency PGY-1 to PGY-3", focus:"Specialty mastery + board certification + income begins",
-          subjects:["Specialty clinical training","USMLE Step 3","Board certification exam","Research & scholarly work"],
-          q:[{q:"PGY-1 (Intern Year)",g:["Survive — steepest learning curve in medicine","Pass USMLE Step 3 (take by end of PGY-2)","Build clinical skills and autonomy rapidly","Network with attendings for future job references"]},{q:"PGY-2",g:["Increasing autonomy and complex patient management","Teach medical students and interns","Research publications + conference presentations","Begin exploring fellowship or attending job options"]},{q:"PGY-3 Final Year",g:["Board certification examination preparation + exam","Fellowship apps (if subspecializing: +1–3 more years)","Attending job search or private practice plan","BOARD-CERTIFIED PHYSICIAN — congratulations!"]}],
-          kpis:["USMLE Step 3 Passed","Board Certified","Ready for independent practice","Publications / scholarly work"],
-          weekly:{mf:"Hospital: 60–80 hrs/week",sat:"Study for boards + research",sun:"Rest & recovery (non-negotiable!)"} },
-      ] },
-  ],
-};
-
-// ── Micro Components ─────────────────────────────────────────────────────────
-const B = ({c=C.accent,bg,children,style={}}) => (
-  <span style={{display:"inline-block",padding:"2px 9px",borderRadius:9999,fontSize:11,fontWeight:600,background:bg||c+"18",color:c,marginRight:4,marginBottom:3,lineHeight:1.5,...style}}>{children}</span>
-);
-
-const Card = ({children,style={},onClick}) => (
-  <div onClick={onClick} style={{background:C.card,borderRadius:14,border:`1px solid ${C.cardBorder}`,boxShadow:C.shadow,...style}}>{children}</div>
-);
-
-const SectionTitle = ({children,color=C.text,sub}) => (
-  <div style={{marginBottom:16}}>
-    <div style={{fontSize:17,fontWeight:700,color}}>{children}</div>
-    {sub && <div style={{fontSize:12,color:C.textMuted,marginTop:2}}>{sub}</div>}
-  </div>
-);
-
-// ── Timeline Page ─────────────────────────────────────────────────────────────
 const PHASES_INDIA = [
   {label:"Class 9–12",years:4,color:C.purple,start:0},
   {label:"MBBS 5.5 yrs",years:5.5,color:C.orange,start:4},
   {label:"Residency 3 yrs",years:3,color:C.green,start:9.5},
-  {label:"Attending",years:3,color:C.cyan,start:12.5},
+  {label:"Attending →",years:3,color:C.cyan,start:12.5},
 ];
 const PHASES_US = [
   {label:"HS Grade 9–12",years:4,color:C.purple,start:0},
   {label:"Pre-Med 4 yrs",years:4,color:C.orange,start:4},
   {label:"Med School 4 yrs",years:4,color:C.blue,start:8},
   {label:"Residency 3 yrs",years:3,color:C.green,start:12},
-  {label:"Attending",years:2,color:C.cyan,start:15},
+  {label:"Attending →",years:2,color:C.cyan,start:15},
 ];
-const TOTAL = 17;
+const PHASES_UK = [
+  {label:"GCSEs+A-Levels",years:4,color:C.purple,start:0},
+  {label:"Undergrad Medicine 5–6 yrs",years:6,color:"#c41e3a",start:4},
+  {label:"Foundation 2 yrs",years:2,color:C.orange,start:10},
+  {label:"Specialty 5–8 yrs",years:6,color:C.green,start:12},
+  {label:"Consultant →",years:3,color:C.cyan,start:18},
+];
+const TOTAL_YRS = 22;
 
-function TimelinePage({isMobile}) {
-  const barH = 42;
-  const labelW = isMobile ? 80 : 110;
+const costIncome = {
+  india: [
+    { stage:"Class 9–10 (Public School)", invest:"$300–$800", income:"$0", notes:"Books, NEET study materials" },
+    { stage:"Class 11–12 + NEET Coaching", invest:"$1,500–$5,000", income:"$0", notes:"Allen/Aakash coaching, study materials" },
+    { stage:"MBBS Govt College (5.5 yrs)", invest:"$18,000–$42,000", income:"$0", notes:"Tuition $1,800–$4,500/yr + living $1,500–$3,000/yr" },
+    { stage:"USMLE Steps 1 & 2 CK + USCE", invest:"$6,000–$10,000", income:"$0", notes:"Exam fees ~$2,250, UWorld ~$2,000, US travel ~$5,000" },
+    { stage:"US Residency PGY-1 to PGY-3", invest:"$0", income:"$185K–$215K total", notes:"PGY-1 $60–65K | PGY-2 $63–68K | PGY-3 $65–72K" },
+    { stage:"Attending Physician (US)", invest:"$0", income:"$220K–$1.1M/yr", notes:"Varies by specialty" },
+  ],
+  us: [
+    { stage:"High School Public (Grade 9–12)", invest:"$3,000–$6,000", income:"$0", notes:"SAT/ACT prep, AP fees, college apps" },
+    { stage:"Pre-Med Undergrad (4 yrs)", invest:"$85K–$130K in-state / $220K–$300K private", income:"$0–$15K", notes:"MCAT ~$2K, med school apps ~$5K, some research stipends" },
+    { stage:"Medical School (4 yrs)", invest:"$160K–$220K public / $240K–$300K private", income:"$0–$10K", notes:"Most take federal loans; some research stipends" },
+    { stage:"US Residency PGY-1 to PGY-3", invest:"$0", income:"$185K–$215K total", notes:"PGY-1 $60–65K | PGY-2 $63–68K | PGY-3 $65–72K" },
+    { stage:"Attending Physician", invest:"$0", income:"$220K–$1.1M/yr", notes:"Varies by specialty" },
+  ],
+  uk: [
+    { stage:"GCSEs — State School (Yr 10–11)", invest:"£0 (~$0)", income:"$0", notes:"State school free; UCAT ~£75, past papers ~£50" },
+    { stage:"A-Levels — State School (Yr 12–13)", invest:"£200–£500 (~$250–$630)", income:"$0", notes:"Revision books, UCAT prep course optional; UCAS app ~£28" },
+    { stage:"Undergrad Medicine — UK Home (5–6 yrs)", invest:"£9,250/yr = £46K–£55K (~$58K–$70K)", income:"$0", notes:"Capped UK Home fee; International: £35K–£47K/yr = ~$265K–$355K total" },
+    { stage:"Foundation Programme FY1–FY2 (2 yrs)", invest:"$0", income:"£29K–£34K/yr (~$36K–$43K/yr)", notes:"Fully salaried NHS junior doctor; all expenses covered" },
+    { stage:"Specialty Training CT/ST (5–8 yrs)", invest:"$0", income:"£37K–£63K/yr (~$46K–$79K/yr)", notes:"Salary rises each year; private work allowed alongside NHS" },
+    { stage:"NHS Consultant", invest:"$0", income:"£88K–£119K/yr (~$110K–$150K/yr) + private", notes:"Private practice can add £50K–£200K+/yr on top of NHS salary" },
+  ],
+};
 
-  const renderRow = (phases, label, pathColor, pathIcon) => (
-    <div style={{marginBottom:20}}>
-      <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}>
-        <span style={{fontSize:22}}>{pathIcon}</span>
-        <span style={{fontSize:14,fontWeight:700,color:pathColor}}>{label}</span>
-      </div>
-      <div style={{position:"relative",height:barH,background:C.bgAlt,borderRadius:10,overflow:"visible"}}>
-        {phases.map((p,i)=>{
-          const left = (p.start/TOTAL)*100;
-          const width = (p.years/TOTAL)*100;
-          return (
-            <div key={i} style={{position:"absolute",left:`${left}%`,width:`${width}%`,height:"100%",background:p.color,borderRadius:i===0?"10px 0 0 10px":i===phases.length-1?"0 10px 10px 0":0,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",borderRight:`2px solid ${C.card}`}}>
-              <span style={{fontSize:isMobile?9:11,fontWeight:700,color:"#fff",padding:"0 4px",textAlign:"center",lineHeight:1.3,textShadow:"0 1px 2px rgba(0,0,0,0.3)"}}>{p.label}</span>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
+const specializations = [
+  {
+    id: "fm", name: "Family Medicine", icon: "👨‍⚕️", cat: "Medical",
+    residency: "3 years", resYears: 3, fellowship: false, fellowOptions: [],
+    compet: "Low", lifestyle: "★★★★☆", hours: "40–50/wk",
+    salResident: "$60–65K", salFellow: "N/A", salAttending: "$220–280K",
+    desc: "First-contact comprehensive care for all ages.",
+    pros: ["Continuity of care", "Diverse patient population", "Work–life balance", "Rural/underserved opportunities"],
+    cons: ["Lower salary", "Administrative burden", "Broad knowledge required"],
+    aiRisk: 22, aiLevel: "Low", aiImpact: "AI assists triage/diagnosis but relationship-based whole-person care is irreplaceable",
+    aiSafe: "Patient relationships, complex psychosocial assessment, care coordination"
+  },
+  {
+    id: "im", name: "Internal Medicine", icon: "🫀", cat: "Medical",
+    residency: "3 years", resYears: 3, fellowship: true, fellowOptions: ["Cardiology", "Gastroenterology", "Nephrology", "Oncology"],
+    compet: "Medium", lifestyle: "★★★☆☆", hours: "50–60/wk",
+    salResident: "$63–68K", salFellow: "$65–75K", salAttending: "$240–350K",
+    desc: "Adult medicine specialist managing complex medical conditions.",
+    pros: ["Diverse pathology", "Intellectual challenge", "Fellowship options", "Strong job market"],
+    cons: ["Long hours", "Hospital-based", "Chronic disease management stress"],
+    aiRisk: 30, aiLevel: "Medium", aiImpact: "AI aids pattern recognition; complex multi-system reasoning still human",
+    aiSafe: "Complex multi-system judgment, specialist decision-making, fellowship subspecialization"
+  },
+  {
+    id: "peds", name: "Pediatrics", icon: "👶", cat: "Medical",
+    residency: "3 years", resYears: 3, fellowship: true, fellowOptions: ["Cardiology", "Nephrology", "Oncology", "Critical Care"],
+    compet: "Medium", lifestyle: "★★★★☆", hours: "45–55/wk",
+    salResident: "$62–67K", salFellow: "$65–75K", salAttending: "$240–320K",
+    desc: "Healthcare from infancy through adolescence.",
+    pros: ["Rewarding patient relationships", "Good work–life balance", "Preventive focus", "Subspecialty options"],
+    cons: ["Lower salary than surgery", "Parent communication challenges", "Emotional pediatric cases"],
+    aiRisk: 15, aiLevel: "Low", aiImpact: "Developmental, behavioural, family dynamics care can't be replicated",
+    aiSafe: "Developmental assessment, family-centered care, behavioural guidance"
+  },
+  {
+    id: "em", name: "Emergency Medicine", icon: "🚑", cat: "Medical",
+    residency: "4 years", resYears: 4, fellowship: true, fellowOptions: ["Toxicology", "Pediatric EM", "Sports Medicine"],
+    compet: "Medium", lifestyle: "★★★☆☆", hours: "45–60/wk (shift-based)",
+    salResident: "$62–70K", salFellow: "$65–80K", salAttending: "$280–400K",
+    desc: "Acute care for life-threatening and urgent conditions.",
+    pros: ["Fast-paced action", "Immediate impact", "High salary", "No long-term patient commitment"],
+    cons: ["Unpredictable hours", "High stress", "Limited continuity of care"],
+    aiRisk: 22, aiLevel: "Low", aiImpact: "AI triage tools help but high physical variability demands human judgment",
+    aiSafe: "Procedural skills, physical exam variability, rapid clinical judgment"
+  },
+  {
+    id: "psy", name: "Psychiatry", icon: "🧠", cat: "Medical",
+    residency: "4 years", resYears: 4, fellowship: true, fellowOptions: ["Addiction Medicine", "Child Psychiatry", "Forensic Psychiatry"],
+    compet: "Low–Medium", lifestyle: "★★★★☆", hours: "40–50/wk",
+    salResident: "$62–68K", salFellow: "$65–75K", salAttending: "$240–400K",
+    desc: "Mental health, behavior, and brain disorders.",
+    pros: ["Lower competition", "Flexible scheduling", "Meaningful patient bonds", "Growing demand"],
+    cons: ["Stigma around specialty", "Medication-heavy approach criticism", "Dealing with trauma"],
+    aiRisk: 18, aiLevel: "Low", aiImpact: "AI supports therapy notes, diagnostic screening; therapeutic relationship irreplaceable",
+    aiSafe: "Therapeutic relationship, complex trauma assessment, ethical decision-making in psychosis"
+  },
+  {
+    id: "path", name: "Pathology", icon: "🔬", cat: "Medical",
+    residency: "4 years", resYears: 4, fellowship: true, fellowOptions: ["Forensic Pathology", "Dermatopathology", "Hematopathology"],
+    compet: "Low–Medium", lifestyle: "★★★★☆", hours: "40–50/wk",
+    salResident: "$61–66K", salFellow: "$63–70K", salAttending: "$240–420K",
+    desc: "Disease diagnosis through tissue/lab analysis.",
+    pros: ["Lab-based (no patient-facing)", "9-to-5 lifestyle", "Consultative role", "Growing molecular pathology"],
+    cons: ["Limited patient interaction", "Lower compensation than surgery", "Declining biopsies in some areas"],
+    aiRisk: 35, aiLevel: "Medium", aiImpact: "AI excels at pattern recognition in slides; human judgment still needed for edge cases",
+    aiSafe: "Complex integration of clinical history, rare conditions, quality assurance"
+  },
+  {
+    id: "rad", name: "Radiology", icon: "🖼️", cat: "Medical",
+    residency: "5 years", resYears: 5, fellowship: true, fellowOptions: ["Interventional Radiology", "Neuroradiology", "Musculoskeletal Radiology", "Body Imaging"],
+    compet: "High", lifestyle: "★★★☆☆", hours: "50–60/wk",
+    salResident: "$62–70K", salFellow: "$65–80K", salAttending: "$400–550K",
+    desc: "Medical imaging interpretation and image-guided procedures.",
+    pros: ["Highest salaries", "Minimal patient-facing", "Procedural skill option", "Strong job market"],
+    cons: ["Highly competitive", "Radiation exposure", "Shift work common", "Increasing AI competition"],
+    aiRisk: 55, aiLevel: "High", aiImpact: "AI detection improving rapidly; radiologists shifting to complex cases and procedures",
+    aiSafe: "Interventional procedures, complex multiorgan imaging interpretation, integration with clinical data"
+  },
+  {
+    id: "surg", name: "General Surgery", icon: "⚕️", cat: "Surgical",
+    residency: "5 years", resYears: 5, fellowship: true, fellowOptions: ["Vascular Surgery", "Colorectal Surgery", "Trauma Surgery"],
+    compet: "High", lifestyle: "★★☆☆☆", hours: "60–80/wk",
+    salResident: "$63–71K", salFellow: "$65–80K", salAttending: "$350–550K",
+    desc: "General surgical procedures and emergency surgical care.",
+    pros: ["Broad surgical exposure", "Strong job market", "High salary", "Operative prestige"],
+    cons: ["Longest training", "High stress, on-call", "Work–life balance challenged", "Emergency call-outs"],
+    aiRisk: 10, aiLevel: "Low", aiImpact: "AI assists planning (imaging analysis) but operative skill, judgment remain human",
+    aiSafe: "Operative judgment, complex anatomy variation, intraoperative decision-making"
+  },
+  {
+    id: "ortho", name: "Orthopedic Surgery", icon: "🦴", cat: "Surgical",
+    residency: "5 years", resYears: 5, fellowship: true, fellowOptions: ["Sports Medicine", "Spine Surgery", "Joint Reconstruction"],
+    compet: "Very High", lifestyle: "★★★☆☆", hours: "50–60/wk",
+    salResident: "$64–72K", salFellow: "$70–85K", salAttending: "$500–800K",
+    desc: "Surgical treatment of musculoskeletal conditions.",
+    pros: ["Highest salary", "Elective scheduling", "Procedural satisfaction", "Excellent job security"],
+    cons: ["Extremely competitive", "Lifestyle procedures common", "Limited non-operative options"],
+    aiRisk: 12, aiLevel: "Low", aiImpact: "AI assists imaging analysis and pre-op planning; operative skill is core value",
+    aiSafe: "Procedural expertise, complex anatomy decisions, intraoperative troubleshooting"
+  },
+  {
+    id: "neuro", name: "Neurosurgery", icon: "🧬", cat: "Surgical",
+    residency: "7 years", resYears: 7, fellowship: true, fellowOptions: ["Spine Surgery", "Vascular Neurosurgery", "Skull Base Surgery"],
+    compet: "Very High", lifestyle: "★★☆☆☆", hours: "60–80/wk",
+    salResident: "$63–71K", salFellow: "$70–85K", salAttending: "$600–900K",
+    desc: "Surgical treatment of brain, spinal cord, and peripheral nerve disorders.",
+    pros: ["Highest prestige", "Outstanding salary", "Complex operative cases", "Strong job market"],
+    cons: ["Most competitive specialty", "Long training", "High stress/responsibility", "Limited operative cases"],
+    aiRisk: 8, aiLevel: "Very Low", aiImpact: "AI useful for pre-op imaging analysis; operative skill is irreplaceable",
+    aiSafe: "Intraoperative anatomic judgment, complex case selection, neuromonitoring interpretation"
+  },
+  {
+    id: "card", name: "Cardiothoracic Surgery", icon: "❤️", cat: "Surgical",
+    residency: "2 yrs gen surg + 3 yrs cardio", resYears: 5, fellowship: false, fellowOptions: [],
+    compet: "Very High", lifestyle: "★★☆☆☆", hours: "60–80/wk",
+    salResident: "$63–71K", salFellow: "N/A", salAttending: "$600–850K",
+    desc: "Surgical treatment of heart, lungs, and esophagus.",
+    pros: ["Elite salary and status", "Cutting-edge procedures", "Strong job market", "Operative complexity"],
+    cons: ["Hardest to match", "Long training pathway", "On-call demanding", "High mortality cases"],
+    aiRisk: 10, aiLevel: "Very Low", aiImpact: "AI supports imaging/monitoring but operative expertise is critical",
+    aiSafe: "Intraoperative decision-making, complex anatomy, emergency procedures"
+  },
+  {
+    id: "obgyn", name: "OB/GYN", icon: "👶🤰", cat: "Surgical",
+    residency: "4 years", resYears: 4, fellowship: true, fellowOptions: ["Maternal-Fetal Medicine", "Gynecologic Oncology", "Reproductive Endocrinology"],
+    compet: "Medium–High", lifestyle: "★★★☆☆", hours: "50–70/wk",
+    salResident: "$63–69K", salFellow: "$65–75K", salAttending: "$280–500K",
+    desc: "Women's reproductive health, pregnancy, and surgical gynecology.",
+    pros: ["Surgical and medical mix", "Delivering babies rewarding", "Good job market", "Fellowship options"],
+    cons: ["On-call demanding", "Malpractice insurance high", "Decreasing procedural volume", "Work–life balance"],
+    aiRisk: 14, aiLevel: "Low", aiImpact: "AI assists fetal monitoring, imaging analysis; clinical judgment and delivery skills irreplaceable",
+    aiSafe: "Labor management, operative judgment, complex prenatal counseling"
+  },
+  {
+    id: "ent", name: "Otolaryngology", icon: "👂", cat: "Surgical",
+    residency: "5 years", resYears: 5, fellowship: true, fellowOptions: ["Otologic Surgery", "Rhinology", "Head/Neck Oncology"],
+    compet: "Very High", lifestyle: "★★★★☆", hours: "45–55/wk",
+    salResident: "$62–70K", salFellow: "$65–80K", salAttending: "$350–550K",
+    desc: "Surgery of ears, nose, throat, head, and neck.",
+    pros: ["Great lifestyle", "Elective scheduling", "High salary", "Excellent job market"],
+    cons: ["Highly competitive", "Limited urgent cases", "Aesthetic patient expectations"],
+    aiRisk: 14, aiLevel: "Low", aiImpact: "AI assists imaging analysis; operative skill and patient communication core",
+    aiSafe: "Complex anatomy decisions, endoscopic procedures, cosmetic judgment"
+  },
+  {
+    id: "urol", name: "Urology", icon: "🚽", cat: "Surgical",
+    residency: "5 years", resYears: 5, fellowship: true, fellowOptions: ["Urologic Oncology", "Endourology", "Reconstructive Urology"],
+    compet: "Very High", lifestyle: "★★★★☆", hours: "45–60/wk",
+    salResident: "$63–71K", salFellow: "$70–85K", salAttending: "$400–600K",
+    desc: "Surgical and medical treatment of urinary system and male reproduction.",
+    pros: ["Excellent work–life balance", "High salary", "Procedural diversity", "Strong job market"],
+    cons: ["Highly competitive", "Aging population focus", "Limited medical-only options"],
+    aiRisk: 12, aiLevel: "Low", aiImpact: "AI supports imaging; procedural expertise and intraoperative judgment human-driven",
+    aiSafe: "Operative judgment, endoscopic procedure complexity, reconstruction decisions"
+  },
+  {
+    id: "derm", name: "Dermatology", icon: "🩹", cat: "Procedural",
+    residency: "3 years", resYears: 3, fellowship: true, fellowOptions: ["Dermatologic Surgery", "Pediatric Dermatology", "Cosmetic Dermatology"],
+    compet: "Very High", lifestyle: "★★★★★", hours: "40–50/wk",
+    salResident: "$61–68K", salFellow: "$65–75K", salAttending: "$200–400K (highly variable)",
+    desc: "Diagnosis and treatment of skin, hair, and nail disorders.",
+    pros: ["Best lifestyle", "Limited on-call", "Cosmetic/procedural options", "Flexible pricing"],
+    cons: ["Extremely competitive", "Very few positions", "Aesthetic focus concerns", "Retail/marketing aspect"],
+    aiRisk: 28, aiLevel: "Medium", aiImpact: "AI excels at rash classification; clinical judgment and biopsy selection remain key",
+    aiSafe: "Complex diagnostic integration, biopsy decisions, procedural expertise"
+  },
+  {
+    id: "pm", name: "Physical Medicine & Rehab", icon: "💪", cat: "Procedural",
+    residency: "4 years", resYears: 4, fellowship: true, fellowOptions: ["Pain Management", "Sports Medicine", "Spinal Cord Injury"],
+    compet: "Low–Medium", lifestyle: "★★★★☆", hours: "40–50/wk",
+    salResident: "$60–65K", salFellow: "$65–75K", salAttending: "$200–350K",
+    desc: "Rehabilitation, pain management, and functional restoration.",
+    pros: ["Excellent lifestyle", "Lower competition", "Procedural/consultative mix", "Growing field"],
+    cons: ["Lower salary than surgery", "Variable case mix", "Insurance-dependent reimbursement"],
+    aiRisk: 20, aiLevel: "Low–Medium", aiImpact: "AI assists imaging analysis; clinical reasoning and treatment planning human-centered",
+    aiSafe: "Individualized rehab programming, complex pain management, functional capacity assessment"
+  },
+  {
+    id: "anesth", name: "Anesthesiology", icon: "😴", cat: "Procedural",
+    residency: "4 years", resYears: 4, fellowship: true, fellowOptions: ["Cardiac Anesthesia", "Pediatric Anesthesia", "Critical Care"],
+    compet: "Medium", lifestyle: "★★★☆☆", hours: "45–60/wk (shift-based)",
+    salResident: "$63–69K", salFellow: "$70–85K", salAttending: "$350–500K",
+    desc: "Perioperative patient safety, pain management, and critical care.",
+    pros: ["High salary", "OR-based", "Procedural skills", "Shift flexibility"],
+    cons: ["On-call frequent", "High responsibility", "Limited patient continuity"],
+    aiRisk: 18, aiLevel: "Low", aiImpact: "AI supports monitoring; real-time decision-making and airway management remain critical",
+    aiSafe: "Real-time clinical decision-making, airway management, complex patient assessment"
+  },
+  {
+    id: "ophthal", name: "Ophthalmology", icon: "👁️", cat: "Procedural",
+    residency: "3 years", resYears: 3, fellowship: true, fellowOptions: ["Corneal Surgery", "Retinal Surgery", "Glaucoma", "Neuro-ophthalmology"],
+    compet: "Very High", lifestyle: "★★★★☆", hours: "45–55/wk",
+    salResident: "$62–69K", salFellow: "$70–82K", salAttending: "$250–450K",
+    desc: "Medical and surgical treatment of the eye and vision disorders.",
+    pros: ["Great work–life balance", "High salary", "Surgical precision valued", "Growing cosmetic demand"],
+    cons: ["Extremely competitive", "Limited positions", "Refractive surgery disruption", "Aesthetic focus"],
+    aiRisk: 25, aiLevel: "Medium", aiImpact: "AI excels at screening (diabetic retinopathy, glaucoma); diagnostic skill remains crucial",
+    aiSafe: "Complex diagnostic integration, surgical planning, patient counseling on outcomes"
+  },
+];
 
-  // Year ruler
-  const rulers = [];
-  for(let y=0;y<=16;y+=2) rulers.push(y);
+const indiaPath = {
+  name: "India MBBS Path",
+  emoji: "🇮🇳",
+  timeline: PHASES_INDIA,
+  quarterlyGoals: [
+    {
+      quarter: "Q1: Foundation Building (Yr 1–2)",
+      goals: [
+        "Master Class 9–12 board exams (Hindi, English, Math, Science, Social Studies)",
+        "Begin basic science foundation for NEET (Biology, Chemistry, Physics)",
+        "Complete 30%–40% of NEET-level questions",
+        "Mock exam score: 200–250/720",
+      ],
+    },
+    {
+      quarter: "Q2: Intensive NEET Prep (Yr 2–3)",
+      goals: [
+        "Complete NEET syllabus (11th and 12th standard)",
+        "Practice ~5,000 problems across all 3 subjects",
+        "Mock exam score: 450–550/720",
+        "Identify weak topics for targeted revision",
+      ],
+    },
+    {
+      quarter: "Q3: NEET Exam & College Selection (Yr 3–4)",
+      goals: [
+        "NEET exam (typically May–June)",
+        "Target score: 600+/720 for top government colleges",
+        "State and national counseling, college allotment",
+        "Secure admission to AIIMS or top government MBBS college",
+      ],
+    },
+    {
+      quarter: "Q4: MBBS Foundation (Yr 4–5)",
+      goals: [
+        "Complete 1st–2nd year MBBS coursework (Anatomy, Physiology, Biochemistry)",
+        "Understand clinical foundations",
+        "Mock exam: 60%+ in periodic exams",
+        "Develop study habits for 5.5-year MBBS",
+      ],
+    },
+    {
+      quarter: "Q5: MBBS Clinical Years (Yr 5–7)",
+      goals: [
+        "Complete 3rd–4th year MBBS (Pathology, Pharmacology, Microbiology, Medicine, Surgery)",
+        "Hospital rotations and patient contact hours",
+        "MBBS exam prep, mock exams 70%+",
+        "Internship (6 months–1 year)",
+      ],
+    },
+    {
+      quarter: "Q6: Post-MBBS & USMLE Prep (Yr 7–9)",
+      goals: [
+        "Complete MBBS and obtain degree",
+        "Begin USMLE Step 1 prep (3–4 months)",
+        "Register for USMLE Step 1 (target: 230+)",
+        "Identify US residency targets by specialty",
+      ],
+    },
+    {
+      quarter: "Q7: USMLE Steps & US Preparation (Yr 9–10)",
+      goals: [
+        "Pass USMLE Step 1 (target: 220–240)",
+        "Complete USMLE Step 2 CK (6–8 weeks prep after Step 1)",
+        "Pass Step 2 (target: 230–250)",
+        "Start USMLE Step 3 or apply to US residencies",
+      ],
+    },
+    {
+      quarter: "Q8: US Residency Application (Yr 10–11)",
+      goals: [
+        "Complete ERAS application (Aug–Sep)",
+        "Secure 2–4 research/away rotations in target specialty",
+        "Target: 5+ away rotations or research experiences",
+        "USMLE Step 2 CS (clinical skills) if required",
+      ],
+    },
+    {
+      quarter: "Q9: US Residency Match (Yr 10–11)",
+      goals: [
+        "Match day (typically March)",
+        "Successfully match to US residency program",
+        "Visa processing and relocation to US",
+        "Prepare for PGY-1 start (July)",
+      ],
+    },
+    {
+      quarter: "Q10: US Residency Training (Yr 11–13)",
+      goals: [
+        "Complete PGY-1 to PGY-3 residency training",
+        "Board exam prep (varies by specialty, typically in PGY-2 or PGY-3)",
+        "Build clinical expertise and develop subspecialty interest",
+        "Network for fellowship opportunities (if pursuing)",
+      ],
+    },
+    {
+      quarter: "Q11: Fellowship (if pursuing) (Yr 13–15)",
+      goals: [
+        "Complete fellowship training (typically 2–3 years, varies by specialty)",
+        "Board certification in fellowship subspecialty",
+        "Establish research/clinical practice identity",
+        "Prepare for attending job search",
+      ],
+    },
+    {
+      quarter: "Q12: Attending Physician (Yr 15+)",
+      goals: [
+        "Secure attending position at hospital/practice",
+        "Build patient practice and reputation",
+        "Focus on career development, specialization, research",
+        "Ongoing CME and board recertification (~70-year career arc)",
+      ],
+    },
+  ],
+  weeklyPlan: [
+    {week:"Wk 1–2: Kickoff", desc:"Enroll in coaching center (if pursuing), gather study materials, download NEET question banks."},
+    {week:"Wk 3–8: Phase 1 Study", desc:"Daily 6–8 hrs: 2 hrs coaching, 2 hrs self-study per subject, 1 hr revision. Weekly mock test."},
+    {week:"Wk 9–16: Intensive Phase", desc:"8–10 hrs daily: coaching + self-study + problem-solving. Mock exams twice weekly. Target: 50% NEET accuracy."},
+    {week:"Wk 17–26: Revision & Mocks", desc:"8–10 hrs daily: Full-length mocks 3× weekly. Revise weak areas. Sleep 6–7 hrs. Final month: test-day simulation."},
+    {week:"Wk 27: Exam Week", desc:"NEET exam (single 3-hour test). Avoid new topics last week."},
+    {week:"Wk 28–30: Results & Counseling", desc:"Results declared. State and national counseling rounds. College selection and seat allocation."},
+    {week:"Wk 31–36: MBBS Year 1", desc:"Anatomy, Physiology, Biochemistry lectures & dissections. Attend all practicals. Study groups 2× weekly."},
+    {week:"Wk 37–52: MBBS Ongoing", desc:"Continue coursework. Periodic exams every 2–3 months. Develop study routine for 5.5-year commitment."},
+  ],
+};
+
+const usPath = {
+  name: "US Pre-Med & Medical School Path",
+  emoji: "🇺🇸",
+  timeline: PHASES_US,
+  quarterlyGoals: [
+    {
+      quarter: "Q1: High School Foundation (Grade 9–10)",
+      goals: [
+        "Complete core high school courses: Biology, Chemistry, Algebra, English",
+        "Join science club, start volunteering (hospitals, clinics, shadowing)",
+        "GPA target: 3.8+/4.0 in science courses",
+        "Begin SAT/ACT prep resources (optional at this stage)",
+      ],
+    },
+    {
+      quarter: "Q2: Pre-AP/Honors Science (Grade 10–11)",
+      goals: [
+        "Enroll in AP Biology, AP Chemistry, Honors Physics",
+        "Continue volunteering (100+ hours target by end of grade 11)",
+        "Start SAT/ACT practice tests (target: 1500+/1600 or 34+/36)",
+        "Research medical schools and specialties",
+      ],
+    },
+    {
+      quarter: "Q3: AP Exams & SAT Finalization (Grade 11)",
+      goals: [
+        "Take AP exams (aim for 4–5 scores)",
+        "Complete SAT/ACT (retakes if needed; target: 1520+/1600 or 35+/36)",
+        "Finalize college list (target schools + safety schools)",
+        "Begin college application essays",
+      ],
+    },
+    {
+      quarter: "Q4: College Applications (Grade 11–12)",
+      goals: [
+        "Submit Common App + essays by early action deadline (Nov–Dec)",
+        "Complete medical school volunteer work (200–500 hours by graduation)",
+        "Maintain GPA and course rigor through senior year",
+        "Receive college acceptances (Mar–Apr)",
+      ],
+    },
+    {
+      quarter: "Q5: Undergrad First Year — Pre-Med Sciences (Yr 1)",
+      goals: [
+        "Complete Biology I, Chemistry I, Calculus/Physics prerequisites",
+        "GPA target: 3.8+/4.0 in pre-med courses",
+        "Join pre-med club, continue clinical volunteering (200 hrs/yr target)",
+        "Explore research opportunities; consider summer research",
+      ],
+    },
+    {
+      quarter: "Q6: Undergrad Second Year — Organic Chemistry & Leadership (Yr 2)",
+      goals: [
+        "Complete Organic Chemistry (typically grade: A–A−)",
+        "Take Physics II, Biology II, Biochemistry intro",
+        "Secure summer research position or clinical experience",
+        "GPA: 3.85+, total volunteering: 400+ hours",
+      ],
+    },
+    {
+      quarter: "Q7: Undergrad Third Year — Advanced Pre-Med (Yr 3)",
+      goals: [
+        "Complete Biochemistry, Cell Biology, Organic Chemistry II",
+        "Research: aim for publication or authorship; 2–3 papers ideal",
+        "MCAT prep begins (June–July after junior year)",
+        "Build leadership: lab lead, volunteer coordinator, etc.",
+      ],
+    },
+    {
+      quarter: "Q8: MCAT & Application Prep (Yr 3–4)",
+      goals: [
+        "Take MCAT (target: 515+, ideally 520–525)",
+        "Cumulative GPA: 3.85+; science GPA: 3.85+",
+        "Finalize medical school list (target, reach, safety schools)",
+        "Medical school advisor: submit applications ASAP after exam scores",
+      ],
+    },
+    {
+      quarter: "Q9: Medical School Applications (Yr 4)",
+      goals: [
+        "Submit AMCAS application (early August, ideally)",
+        "Targeted interviews: 10–15 acceptances aim",
+        "Research/volunteer hours: 400+ clinical, 100+ research",
+        "Letters of recommendation: secure 3–4 strong letters",
+      ],
+    },
+    {
+      quarter: "Q10: Medical School — Year 1 (M1)",
+      goals: [
+        "Master fundamentals: anatomy, biochemistry, physiology, microbiology",
+        "Step 1 prep begins (second year focus, but foundation now)",
+        "Board prep: Sketchy, UWorld, textbooks; integrate actively",
+        "GPA/grades: top quartile target",
+      ],
+    },
+    {
+      quarter: "Q11: Medical School — Year 2 & USMLE Step 1 (M2)",
+      goals: [
+        "Complete organ systems (Cardiology, Pulmonology, GI, Neuro, etc.)",
+        "Intensive Step 1 prep (3–4 month dedicated, typically Feb–May)",
+        "Take Step 1 (target: 230+, ideally 240–250)",
+        "Identify specialty preferences for clerkships",
+      ],
+    },
+    {
+      quarter: "Q12: Medical School — Year 3 (M3, Clinical Rotations)",
+      goals: [
+        "Complete core clerkships: Internal Medicine, Surgery, Pediatrics, OB/GYN, Psychiatry, Family Medicine, Neurology",
+        "Take USMLE Step 2 CK (target: 240+)",
+        "Build letters of recommendation from attendings",
+        "Research specialty fit through rotations",
+      ],
+    },
+    {
+      quarter: "Q13: Medical School — Year 4 (M4, Specialty Selection)",
+      goals: [
+        "Secure 2–4 away rotations in target specialty",
+        "Take USMLE Step 2 CS (clinical skills exam, if not yet complete)",
+        "Finalize residency program list (10–20 programs)",
+        "Submit ERAS residency application (Sept–Oct)",
+      ],
+    },
+    {
+      quarter: "Q14: Residency Match (Yr 4, Post-M4)",
+      goals: [
+        "Participate in residency interviews (Oct–Jan)",
+        "Submit rank list by Jan 24 (NRMP deadline)",
+        "Match Day: March (secure first-choice residency program)",
+        "Prepare for PGY-1 transition",
+      ],
+    },
+    {
+      quarter: "Q15: PGY-1 to PGY-3 (Residency Yr 1–3)",
+      goals: [
+        "Complete PGY-1 (foundation year, specialty immersion begins)",
+        "Board exam prep (in-service exams in PGY-1/2, formal boards in PGY-2/3)",
+        "Build clinical skills, research publications if interested",
+        "Decide: fellowship vs. attending position",
+      ],
+    },
+    {
+      quarter: "Q16: Fellowship or Attending Role (Post-Residency, optional)",
+      goals: [
+        "If fellowship: match to 2–3 year fellowship, start training",
+        "If attending: secure attending position, begin practice",
+        "Board certification: initial certification exam (varies by specialty)",
+        "Establish career trajectory",
+      ],
+    },
+  ],
+  weeklyPlan: [
+    {week:"Wk 1–8: HS Kickoff", desc:"Regular school + science club + initial volunteer exploration. 1–2 hrs volunteering/week."},
+    {week:"Wk 9–40: Ongoing HS", desc:"School + volunteering 5–10 hrs/month + SAT/ACT prep 5–10 hrs/week (if pursuing). Maintain 3.8+ GPA."},
+    {week:"Wk 41–52: College Prep", desc:"College applications + SAT final prep. 10–15 hrs/week on essays and test prep."},
+    {week:"Wk 1–20: Undergrad M1", desc:"4–5 science classes/labs. Pre-med club. Volunteering 5–10 hrs/month. Study: 25–30 hrs/week."},
+    {week:"Wk 21–52: Undergrad Years 2–3", desc:"Pre-med courses + research/clinical work 10–15 hrs/month. Total study: 20–25 hrs/week. Summer research focus."},
+    {week:"Wk 1–16: MCAT Prep", desc:"Intensive MCAT prep. 20–30 hrs/week for 4 months. Full-length practice tests every week."},
+    {week:"Wk 17–26: Med School Apps", desc:"AMCAS + interviews + secondaries. 10–15 hrs/week on applications through interview season."},
+    {week:"Wk 1–28: Med School M1–M2", desc:"Classes/labs 25–35 hrs/week + study 30–40 hrs/week. Second-order learning and consolidation focus."},
+    {week:"Wk 29–40: Step 1 Prep", desc:"Dedicated Step 1 prep. 8–10 hrs daily, 6 days/week. Full-length practice tests 2–3× weekly."},
+    {week:"Wk 41–60: Med School M3", desc:"Clinical rotations 40–50 hrs/week. Studying: 10–20 hrs/week (between rotations). Board prep active."},
+    {week:"Wk 61–70: Residency Apps", desc:"Away rotations + ERAS prep. 10–20 hrs/week on applications and interview prep."},
+    {week:"Wk 71–90: Residency Match", desc:"Interview trail. 2–4 interviews/week. Minimal study. Finalize rank list by Jan 24."},
+  ],
+};
+
+const ukPath = {
+  name: "UK Medical Training Path",
+  emoji: "🇬🇧",
+  timeline: PHASES_UK,
+  quarterlyGoals: [
+    {
+      quarter: "Q1: GCSE Foundation (Yr 9–10)",
+      goals: [
+        "Complete core GCSEs: English Language, Maths, Double Science (Biology, Chemistry, Physics)",
+        "Target grades: 7–9 (A*–A equivalent) in all subjects",
+        "Begin UCAT preparation resources (Khan Academy, official UCAT website)",
+        "Explore UK medical schools and requirements",
+      ],
+    },
+    {
+      quarter: "Q2: A-Level Selection (Yr 10–11)",
+      goals: [
+        "Take GCSE exams (summer Yr 11)",
+        "Secure 7–9 grades in core subjects",
+        "Enroll in A-Levels: Chemistry, Biology, and either Physics or Maths",
+        "Begin clinical volunteering (hospital porter, care home, hospice; 100+ hours target by Yr 13)",
+      ],
+    },
+    {
+      quarter: "Q3: A-Level Year 1 (Yr 12)",
+      goals: [
+        "Complete AS-Level exams in Chemistry, Biology, third science (target: grade A or 7+)",
+        "Continue volunteering (100–150 hours by end of Yr 12)",
+        "Begin UCAT preparation (5–10 hrs/week from Easter Yr 12)",
+        "Secure work experience/shadowing with GPs, consultants, or hospital teams",
+      ],
+    },
+    {
+      quarter: "Q4: UCAT & UCAS Prep (Yr 12–13)",
+      goals: [
+        "Intensive UCAT prep (April–July Yr 12; 15–20 hrs/week for 12 weeks)",
+        "Take UCAT exam (target: 2,700+/3,600, ideally 2,800+)",
+        "Complete UCAS application (Oct deadline for medicine)",
+        "Personal statement: 1,000 words on medicine passion, work experience, leadership",
+      ],
+    },
+    {
+      quarter: "Q5: A-Level Year 2 (Yr 13)",
+      goals: [
+        "Complete A-Level coursework and internal exams",
+        "Maintain A grades (8–9) predicted grades in Chemistry, Biology, third science",
+        "UCAS interviews (Dec–Feb Yr 13): 5–10 invitations target",
+        "Medical school admissions test (MAT or BMAT if required by school)",
+      ],
+    },
+    {
+      quarter: "Q6: A-Level Results & Offers (Yr 13)",
+      goals: [
+        "A-Level exam results (Aug Yr 13): secure A*–A grades (9–8) in all three sciences",
+        "Receive university offers: target 3–4 offers from Russell Group + other reputable schools",
+        "Conditional offer holds: confirm grades meet requirements",
+        "University selection and firm/insurance choice",
+      ],
+    },
+    {
+      quarter: "Q7: Undergrad Medicine — Year 1 (Yr 1 Uni)",
+      goals: [
+        "Complete Year 1: Anatomy, Physiology, Biochemistry, Cell Biology, Pharmacology intro",
+        "Exam performance: 70%+ (equivalent to merit or distinction)",
+        "Clinical placement: start hospital visits and shadowing",
+        "Develop study groups and clinical networks",
+      ],
+    },
+    {
+      quarter: "Q8: Undergrad Medicine — Year 2 (Yr 2 Uni)",
+      goals: [
+        "Complete Year 2: Pathology, Microbiology, Immunology, Pharmacology, more advanced organ systems",
+        "Clinical skills: start patient consultations, minor procedures under supervision",
+        "Exam performance: 70%+ consistently",
+        "Identify specialty interest through clinical exposure",
+      ],
+    },
+    {
+      quarter: "Q9: Undergrad Medicine — Year 3–4 (Yr 3–4 Uni, Final Years)",
+      goals: [
+        "Complete Years 3–4 clinical rotations: General Practice, Medicine, Surgery, Psychiatry, Pediatrics, Obstetrics",
+        "Major clinical exams (usually end of Year 4): 70%+ pass threshold, aim for distinction",
+        "Student-selected components (SSCs): research or specialized modules",
+        "Graduation: MB BCh (Bachelor of Medicine, Bachelor of Surgery) or equivalent",
+      ],
+    },
+    {
+      quarter: "Q10: Foundation Year 1 (F1, Yr 5 Uni)",
+      goals: [
+        "Secure F1 post through national matching (Aug previous year)",
+        "Complete 4 rotations (3 months each): Medicine, Surgery, Acute Medicine/Pediatrics, Psychiatry",
+        "Pass end-of-year exam (Foundation Achievement of Competency Document, FACD)",
+        "Fully salaried (£29–31K/yr): first paid medical role",
+      ],
+    },
+    {
+      quarter: "Q11: Foundation Year 2 (F2, Yr 6 Uni)",
+      goals: [
+        "Complete 4 more F2 rotations: flexible placement (can choose specialty-relevant placements)",
+        "Additional paid work: locum shifts, research, clinical education",
+        "Specialty training applications: submit specialty training (ST) applications (typically Aug F2 year)",
+        "Target: secure ST1 (specialty training year 1) placement for following August",
+      ],
+    },
+    {
+      quarter: "Q12: Specialty Training Entry (ST1–ST3, Yr 6–8)",
+      goals: [
+        "Match to specialty training program (e.g., Internal Medicine, Surgery, etc.)",
+        "Complete ST1–ST3 (3 years of core training or run-through specialty training start)",
+        "Annual exams: MRCP (Medical Royal College exam) for physicians, MRCS for surgeons, etc.",
+        "Build consultant-level clinical skills",
+      ],
+    },
+    {
+      quarter: "Q13: Advanced Specialty Training (ST3–ST8, Yr 8–12)",
+      goals: [
+        "Continue specialty training (duration varies: 5–8 years depending on specialty)",
+        "Intermediate exams: MRCP, MRCS, FRCA, etc. (typically ST2–ST5)",
+        "Research or fellowship: optional 1–2 year research post or subspecialty training",
+        "Final exams: CCT (Certificate of Completion of Training) requirements",
+      ],
+    },
+    {
+      quarter: "Q14: Consultant Entry (Yr 12+)",
+      goals: [
+        "Achieve CCT and be eligible for consultant post",
+        "Secure consultant position via national or regional job schemes",
+        "Begin NHS consultant salary (£88K–£119K base, variable by region and subspecialty)",
+        "Establish private practice if desired (add £50K–£200K+ annually)",
+      ],
+    },
+  ],
+  weeklyPlan: [
+    {week:"Wk 1–20: GCSE Core Study", desc:"School + 10–15 hrs/week independent study per subject. Practice past papers. Volunteering: 5–10 hrs/month."},
+    {week:"Wk 21–40: GCSE Revision", desc:"Intensive revision: 20–30 hrs/week. Mock exams every 2 weeks. Light volunteering (5 hrs/month)."},
+    {week:"Wk 41–52: A-Level Start", desc:"School + 15–20 hrs/week A-Level study. Volunteering: 10–15 hrs/month. UCAT resource gathering."},
+    {week:"Wk 1–24: A-Level Year 1", desc:"School + study: 15–20 hrs/week. Volunteering: 10–15 hrs/month. UCAT prep: 5–10 hrs/week (low-intensity)."},
+    {week:"Wk 25–40: UCAT Intensive", desc:"Dedicated UCAT prep: 20–30 hrs/week for 10 weeks (typically April–June). School still active. Volunteering: 5–10 hrs/month."},
+    {week:"Wk 41–52: UCAS + A-Level 2", desc:"A-Level study: 15–20 hrs/week + UCAS application: 10–15 hrs/week + medical school interview prep."},
+    {week:"Wk 1–20: A-Level Final", desc:"Mock A-Levels, final revision. 20–30 hrs/week study. Interview prep: 5–10 hrs/week (if invited)."},
+    {week:"Wk 21–34: Undergrad Medical Yr 1", desc:"Lectures/labs: 25–35 hrs/week. Self-study: 20–30 hrs/week. Exams: end of year."},
+    {week:"Wk 1–52: Undergrad Ongoing", desc:"Medical school: 25–35 hrs/week lectures/labs + 25–35 hrs/week study. Clinical placements increase Yrs 3–4."},
+    {week:"Wk 1–52: F1 Year", desc:"Clinical rotations: 45–50 hrs/week (standard NHS hours). Study/exams: 5–10 hrs/week."},
+    {week:"Wk 1–52: F2 Year", desc:"Clinical rotations: 45–50 hrs/week. Specialty training prep: 5–10 hrs/week (applications, exams)."},
+    {week:"Wk 1–52: Specialty Training", desc:"ST1–ST8 specialty rotations: 45–50 hrs/week. Exam prep (MRCP/MRCS): 10–20 hrs/week (especially during exam months)."},
+  ],
+};
+
+function Card({children,style}) {
+  return <div style={{backgroundColor:C.card,borderRadius:"8px",border:`1px solid ${C.cardBorder}`,padding:"16px",...style}}>{children}</div>;
+}
+
+function HomePage({onSelect,isMobile}) {
+  const heroPadding = isMobile ? "24px 16px" : "48px 24px";
+  const heroFontSize = isMobile ? "28px" : "36px";
+  const gridCols = isMobile ? "1fr" : "repeat(3, 1fr)";
 
   return (
-    <div>
-      <SectionTitle color={C.accent} sub="Side-by-side timeline from Grade 9 to Attending Physician">📊 Timeline Comparison</SectionTitle>
+    <div style={{padding:heroPadding,maxWidth:"1200px",margin:"0 auto"}} className="page-content">
+      <div style={{textAlign:"center",marginBottom:"40px"}}>
+        <h1 style={{fontSize:heroFontSize,fontWeight:"700",marginBottom:"16px",color:C.text}}>
+          Choose Your Path to Doctor
+        </h1>
+        <p style={{fontSize:"16px",color:C.textMuted,maxWidth:"600px",margin:"0 auto"}}>
+          Compare medical training pathways: India MBBS, US Pre-Med, or UK Medicine. Understand costs, timelines, and specializations.
+        </p>
+      </div>
 
-      <Card style={{padding: isMobile?16:24, marginBottom:20}}>
-        <div style={{fontSize:13,fontWeight:600,color:C.textMuted,marginBottom:16}}>Years from Grade 9 → Attending</div>
-        {/* Year ruler */}
-        <div style={{position:"relative",height:20,marginBottom:6}}>
-          {rulers.map(y=>(
-            <div key={y} style={{position:"absolute",left:`${(y/TOTAL)*100}%`,transform:"translateX(-50%)",fontSize:10,color:C.textDim,fontWeight:600}}>{y}</div>
-          ))}
-        </div>
-        {renderRow(PHASES_INDIA,"India MBBS → USMLE",C.india,"🇮🇳")}
-        {renderRow(PHASES_US,"US Pre-Med → MD",C.us,"🇺🇸")}
-        {/* Year ruler bottom */}
-        <div style={{position:"relative",height:20,marginTop:6}}>
-          {rulers.map(y=>(
-            <div key={y} style={{position:"absolute",left:`${(y/TOTAL)*100}%`,transform:"translateX(-50%)",fontSize:10,color:C.textDim,fontWeight:600}}>{y}</div>
-          ))}
-        </div>
-        <div style={{textAlign:"center",fontSize:11,color:C.textDim,marginTop:4}}>← Year from 9th Grade</div>
-      </Card>
-
-      {/* Phase detail cards */}
-      <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"1fr 1fr",gap:14,marginBottom:24}}>
+      <div style={{display:"grid",gridTemplateColumns:gridCols,gap:"16px",marginBottom:"40px"}}>
         {[
-          {path:"🇮🇳 India",phases:PHASES_INDIA,color:C.india,events:[
-            {yr:"Yr 1–4",e:"NEET UG exam, Class 12 Boards"},{yr:"Yr 5",e:"Start MBBS + begin USMLE prep"},
-            {yr:"Yr 7",e:"USMLE Step 1 exam (target 240+)"},{yr:"Yr 9.5",e:"USMLE Step 2 CK, ECFMG, ERAS"},
-            {yr:"Yr 10",e:"Start PGY-1 residency ($60–65K/yr)"},{yr:"Yr 13",e:"Attending physician!"},
-          ]},
-          {path:"🇺🇸 US Path",phases:PHASES_US,color:C.us,events:[
-            {yr:"Yr 1–4",e:"SAT/ACT, AP exams, college apps"},{yr:"Yr 5–8",e:"MCAT (Yr 7), AMCAS application (Yr 8)"},
-            {yr:"Yr 9",e:"Start medical school"},{yr:"Yr 10",e:"USMLE Step 1 (pass/fail)"},
-            {yr:"Yr 11",e:"USMLE Step 2 CK (target 250+), ERAS"},{yr:"Yr 13",e:"Start PGY-1 residency ($60–65K/yr)"},
-            {yr:"Yr 16",e:"Attending physician!"},
-          ]},
-        ].map((p,pi)=>(
-          <Card key={pi} style={{padding:16}}>
-            <div style={{fontSize:14,fontWeight:700,color:p.color,marginBottom:12}}>{p.path}</div>
-            {p.events.map((e,ei)=>(
-              <div key={ei} style={{display:"flex",gap:10,marginBottom:8,alignItems:"flex-start"}}>
-                <div style={{background:p.color+"18",color:p.color,fontSize:10,fontWeight:700,borderRadius:6,padding:"2px 7px",flexShrink:0,lineHeight:1.6}}>{e.yr}</div>
-                <div style={{fontSize:12,color:C.textMuted,lineHeight:1.5}}>{e.e}</div>
-              </div>
-            ))}
-          </Card>
-        ))}
-      </div>
-
-      {/* Investment & Income table */}
-      <SectionTitle color={C.accent} sub="Assuming public school + government/in-state college">💰 Investment & Income at Each Stage</SectionTitle>
-      {["india","us"].map(pid=>{
-        const pdata = pid==="india" ? indiaPath : usPath;
-        return (
-          <Card key={pid} style={{marginBottom:16,overflow:"hidden"}}>
-            <div style={{padding:"12px 16px",background:pdata.bg,borderBottom:`1px solid ${C.cardBorder}`,display:"flex",alignItems:"center",gap:8}}>
-              <span style={{fontSize:20}}>{pdata.icon}</span>
-              <span style={{fontSize:14,fontWeight:700,color:pdata.color}}>{pdata.shortTitle} — Cost & Income Breakdown</span>
-            </div>
-            <div style={{overflowX:"auto"}}>
-              <table style={{width:"100%",borderCollapse:"collapse",fontSize:12}}>
-                <thead>
-                  <tr style={{background:C.bgAlt}}>
-                    {["Stage","Investment","Income / Salary","Notes"].map((h,i)=>(
-                      <th key={i} style={{padding:"8px 12px",textAlign:"left",color:C.textMuted,fontWeight:600,whiteSpace:"nowrap",borderBottom:`1px solid ${C.cardBorder}`}}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {costIncome[pid].map((row,ri)=>(
-                    <tr key={ri} style={{borderBottom:`1px solid ${C.cardBorder}`}}>
-                      <td style={{padding:"10px 12px",color:C.text,fontWeight:600,fontSize:12}}>{row.stage}</td>
-                      <td style={{padding:"10px 12px",color:row.invest==="$0"?C.textDim:C.red,fontWeight:600}}>{row.invest}</td>
-                      <td style={{padding:"10px 12px",color:row.income==="$0"?C.textDim:C.green,fontWeight:600,whiteSpace:"nowrap"}}>{row.income}</td>
-                      <td style={{padding:"10px 12px",color:C.textMuted,fontSize:11}}>{row.notes}</td>
-                    </tr>
-                  ))}
-                  <tr style={{background:C.bgAlt}}>
-                    <td style={{padding:"10px 12px",fontWeight:700,color:C.text}}>Total Training Cost</td>
-                    <td style={{padding:"10px 12px",fontWeight:700,color:C.red,fontSize:13}}>{pid==="india"?"~$26K–$58K":"~$248K–$436K"}</td>
-                    <td style={{padding:"10px 12px",fontWeight:700,color:C.green}}>{pid==="india"?"Earn $185K–$215K in residency":"Earn $185K–$215K in residency"}</td>
-                    <td style={{padding:"10px 12px",color:C.textMuted,fontSize:11}}>{pid==="india"?"Most cost-effective medical training path":"Most loans are federal; IDR plans available"}</td>
-                  </tr>
-                </tbody>
-              </table>
+          {name:"🇮🇳 India MBBS",emoji:"🇮🇳",desc:"5.5-year MBBS after 12th grade. Competitive NEET exam. Most affordable option.",color:C.indiaBg,page:"india"},
+          {name:"🇺🇸 US Pre-Med & Med School",emoji:"🇺🇸",desc:"4-year undergrad + 4-year med school. High costs but strong job market. MCAT exam.",color:C.usBg,page:"us"},
+          {name:"🇬🇧 UK Medicine",emoji:"🇬🇧",desc:"3–6 years undergrad medicine. UCAT exam. Lower cost than US; higher than India.",color:C.ukBg,page:"uk"},
+        ].map((p) => (
+          <Card key={p.page} style={{cursor:"pointer",backgroundColor:p.color,transition:"transform 0.2s, box-shadow 0.2s"}} onMouseEnter={(e)=>e.currentTarget.style.boxShadow=C.shadowMd} onMouseLeave={(e)=>e.currentTarget.style.boxShadow="none"}>
+            <div onClick={()=>onSelect(p.page)} style={{cursor:"pointer"}}>
+              <div style={{fontSize:"48px",marginBottom:"12px"}}>{p.emoji}</div>
+              <h2 style={{fontSize:isMobile?"15px":"18px",fontWeight:"700",marginBottom:"8px",color:C.text}}>{p.name}</h2>
+              <p style={{fontSize:"13px",color:C.textMuted,marginBottom:"16px"}}>{p.desc}</p>
+              <button onClick={(e)=>{e.stopPropagation();onSelect(p.page);}} style={{width:"100%",padding:isMobile?"12px 16px":"14px 20px",backgroundColor:C.accent,color:"white",border:"none",borderRadius:"6px",fontWeight:"600",fontSize:"14px",height:isMobile?"48px":"auto",cursor:"pointer",transition:"opacity 0.2s"}} onTouchStart={(e)=>e.currentTarget.style.opacity="0.85"} onTouchEnd={(e)=>e.currentTarget.style.opacity="1"}>
+                Explore →
+              </button>
             </div>
           </Card>
-        );
-      })}
-
-      {/* ROI Comparison */}
-      <Card style={{padding:isMobile?14:20}}>
-        <div style={{fontSize:14,fontWeight:700,color:C.accent,marginBottom:12}}>📈 Break-Even & ROI Comparison</div>
-        <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"1fr 1fr",gap:12}}>
-          {[
-            {icon:"🇮🇳",path:"India Path",color:C.india,items:[
-              "Total investment: $26K–$58K",
-              "Residency income starts: Year 10",
-              "Attending income starts: Year 13",
-              "Debt at attending: Near zero",
-              "Break-even: Immediate as attending",
-              "Net worth Year 15: $500K–$1.5M+",
-              "⚠️ Harder residency match as IMG",
-            ]},
-            {icon:"🇺🇸",path:"US Path",color:C.us,items:[
-              "Total investment: $248K–$436K",
-              "Residency income starts: Year 13",
-              "Attending income starts: Year 16",
-              "Debt at attending: $200K–$400K (loans)",
-              "Break-even: ~3–5 yrs as attending",
-              "Net worth Year 20: $500K–$2M+",
-              "✅ Easier residency match, more specialties",
-            ]},
-          ].map((p,pi)=>(
-            <div key={pi} style={{padding:12,background:p.color+"0A",borderRadius:10,border:`1px solid ${p.color}25`}}>
-              <div style={{fontSize:13,fontWeight:700,color:p.color,marginBottom:8}}>{p.icon} {p.path}</div>
-              {p.items.map((item,i)=>(
-                <div key={i} style={{fontSize:12,color:C.textMuted,marginBottom:4,display:"flex",gap:6}}>
-                  <span style={{color:p.color,flexShrink:0}}>•</span>{item}
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
-      </Card>
-    </div>
-  );
-}
-
-// ── Specializations Page ──────────────────────────────────────────────────────
-function SpecializationsPage({isMobile}) {
-  const [filter, setFilter] = useState("all");
-  const [selected, setSelected] = useState(null);
-  const cats = [{id:"all",label:"All",icon:"🏥"},{id:"medical",label:"Medical",icon:"🩺"},{id:"surgical",label:"Surgical",icon:"🔪"},{id:"procedural",label:"Procedural",icon:"💉"}];
-  const shown = filter==="all" ? SPECS : SPECS.filter(s=>s.cat===filter);
-
-  const competColor = c => c.includes("Extremely")?C.red:c.includes("Very")?C.red:c.includes("High")?C.orange:c.includes("Medium")?C.blue:C.green;
-
-  if(selected) {
-    const s = selected;
-    return (
-      <div>
-        <button onClick={()=>setSelected(null)} style={{marginBottom:16,background:C.card,border:`1px solid ${C.cardBorder}`,borderRadius:8,padding:"8px 14px",cursor:"pointer",fontSize:13,fontWeight:600,color:C.textMuted}}>← All Specialties</button>
-        <Card style={{padding:isMobile?16:24}}>
-          <div style={{display:"flex",alignItems:"flex-start",gap:16,marginBottom:20,flexWrap:"wrap"}}>
-            <div style={{fontSize:48}}>{s.icon}</div>
-            <div style={{flex:1}}>
-              <div style={{fontSize:22,fontWeight:700,color:C.text}}>{s.name}</div>
-              <div style={{fontSize:13,color:C.textMuted,marginTop:4}}>{s.desc}</div>
-              <div style={{marginTop:8,display:"flex",flexWrap:"wrap",gap:4}}>
-                <B c={C.blue}>{s.cat.charAt(0).toUpperCase()+s.cat.slice(1)}</B>
-                <B c={competColor(s.compet)}>Competitiveness: {s.compet}</B>
-                <B c={C.green}>{s.lifestyle}</B>
-                <B c={C.textMuted}>{s.hours}</B>
-              </div>
-            </div>
-          </div>
-
-          {/* Training Path */}
-          <div style={{marginBottom:20}}>
-            <div style={{fontSize:14,fontWeight:700,color:C.accent,marginBottom:12}}>🏥 Training Pathway</div>
-            <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"repeat(3,1fr)",gap:10}}>
-              {[
-                {title:"Residency",value:s.residency,sub:`${s.resYears} year${s.resYears>1?"s":""}`,color:C.orange,icon:"🏥"},
-                {title:"Fellowship",value:s.fellowship?"Required":"Optional",sub:s.fellowship?"1–2 years typically":"Can subspecialize",color:s.fellowship?C.blue:C.textMuted,icon:"🎓"},
-                {title:"Total Training",value:`${s.resYears+(s.fellowship?1:0)}–${s.resYears+(s.fellowOptions.length>0?2:0)} yrs post-grad`,sub:"After medical school",color:C.purple,icon:"⏱️"},
-              ].map((item,i)=>(
-                <div key={i} style={{padding:14,background:item.color+"0A",borderRadius:10,border:`1px solid ${item.color}25`}}>
-                  <div style={{fontSize:11,color:C.textMuted,fontWeight:600}}>{item.icon} {item.title}</div>
-                  <div style={{fontSize:15,fontWeight:700,color:item.color,margin:"4px 0 2px"}}>{item.value}</div>
-                  <div style={{fontSize:11,color:C.textMuted}}>{item.sub}</div>
-                </div>
-              ))}
-            </div>
-            {s.fellowOptions.length>0 && (
-              <div style={{marginTop:10}}>
-                <div style={{fontSize:12,fontWeight:600,color:C.textMuted,marginBottom:6}}>Fellowship / Subspecialty options:</div>
-                <div style={{display:"flex",flexWrap:"wrap",gap:4}}>
-                  {s.fellowOptions.map((f,i)=><B key={i} c={C.blue}>{f}</B>)}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Salaries */}
-          <div style={{marginBottom:20}}>
-            <div style={{fontSize:14,fontWeight:700,color:C.accent,marginBottom:12}}>💰 Salary at Each Stage</div>
-            <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"repeat(3,1fr)",gap:10}}>
-              {[
-                {title:"Resident Salary",value:s.salResident,note:"PGY-1 through PGY-"+s.resYears,color:C.orange},
-                {title:"Fellow Salary",value:s.salFellow,note:"If pursuing fellowship",color:C.blue},
-                {title:"Attending Salary",value:s.salAttending,note:"After completing training",color:C.green},
-              ].map((sal,i)=>(
-                <div key={i} style={{padding:14,background:sal.color+"0A",borderRadius:10,border:`1px solid ${sal.color}25`,textAlign:"center"}}>
-                  <div style={{fontSize:11,color:C.textMuted,fontWeight:600,marginBottom:4}}>{sal.title}</div>
-                  <div style={{fontSize:17,fontWeight:800,color:sal.color}}>{sal.value}</div>
-                  <div style={{fontSize:10,color:C.textDim,marginTop:2}}>{sal.note}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Pros & Cons */}
-          <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"1fr 1fr",gap:12}}>
-            <div>
-              <div style={{fontSize:13,fontWeight:700,color:C.green,marginBottom:8}}>✅ Pros</div>
-              {s.pros.map((p,i)=>(
-                <div key={i} style={{fontSize:12,color:C.textMuted,display:"flex",gap:7,marginBottom:5}}>
-                  <span style={{color:C.green,flexShrink:0}}>+</span>{p}
-                </div>
-              ))}
-            </div>
-            <div>
-              <div style={{fontSize:13,fontWeight:700,color:C.red,marginBottom:8}}>⚠️ Cons</div>
-              {s.cons.map((c,i)=>(
-                <div key={i} style={{fontSize:12,color:C.textMuted,display:"flex",gap:7,marginBottom:5}}>
-                  <span style={{color:C.red,flexShrink:0}}>−</span>{c}
-                </div>
-              ))}
-            </div>
-          </div>
-        </Card>
-      </div>
-    );
-  }
-
-  return (
-    <div>
-      <SectionTitle color={C.accent} sub="Choose a specialty to explore residency, fellowship, and salary details">🔬 Medical Specializations</SectionTitle>
-      {/* Filter */}
-      <div style={{display:"flex",gap:6,marginBottom:16,flexWrap:"wrap"}}>
-        {cats.map(c=>(
-          <button key={c.id} onClick={()=>setFilter(c.id)} style={{padding:"7px 14px",borderRadius:9,border:`1.5px solid ${filter===c.id?C.accent:C.cardBorder}`,background:filter===c.id?C.accentBg:C.card,color:filter===c.id?C.accent:C.textMuted,cursor:"pointer",fontSize:12,fontWeight:600}}>
-            {c.icon} {c.label}
-          </button>
         ))}
       </div>
 
-      {/* Salary legend */}
-      <Card style={{padding:"12px 16px",marginBottom:16,display:"flex",gap:16,flexWrap:"wrap",alignItems:"center"}}>
-        <span style={{fontSize:12,fontWeight:600,color:C.textMuted}}>Salary legend (Attending):</span>
-        {[["$200K–$300K","Family, Peds, IM",C.textMuted],["$300K–$450K","EM, OBG, Psych",C.blue],["$400K–$600K","Anes, Rad, Derm, Ortho",C.orange],["$700K–$1.1M","Neurosurgery",C.red]].map(([s,e,c],i)=>(
-          <div key={i} style={{display:"flex",alignItems:"center",gap:5,fontSize:11}}>
-            <span style={{width:8,height:8,borderRadius:4,background:c,flexShrink:0}}/>
-            <span style={{fontWeight:700,color:c}}>{s}</span><span style={{color:C.textDim}}>({e})</span>
-          </div>
-        ))}
-      </Card>
-
-      <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"repeat(auto-fill,minmax(280px,1fr))",gap:12}}>
-        {shown.map(s=>{
-          const salColor = parseInt(s.salAttending.replace(/\D/g,"").slice(0,3))>600?C.red:parseInt(s.salAttending.replace(/\D/g,"").slice(0,3))>400?C.orange:parseInt(s.salAttending.replace(/\D/g,"").slice(0,3))>280?C.blue:C.textMuted;
-          return (
-            <div key={s.id} onClick={()=>setSelected(s)} style={{background:C.card,borderRadius:14,border:`1px solid ${C.cardBorder}`,padding:16,cursor:"pointer",transition:"all 0.2s",boxShadow:C.shadow}}
-              onMouseEnter={e=>{e.currentTarget.style.borderColor=C.accent;e.currentTarget.style.boxShadow=C.shadowMd;}}
-              onMouseLeave={e=>{e.currentTarget.style.borderColor=C.cardBorder;e.currentTarget.style.boxShadow=C.shadow;}}>
-              <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",marginBottom:8}}>
-                <div style={{display:"flex",alignItems:"center",gap:10}}>
-                  <span style={{fontSize:28}}>{s.icon}</span>
-                  <div>
-                    <div style={{fontSize:14,fontWeight:700,color:C.text}}>{s.name}</div>
-                    <div style={{fontSize:11,color:C.textMuted}}>{s.residency} · {s.resYears} yrs</div>
-                  </div>
-                </div>
-                <span style={{fontSize:14,color:C.textDim}}>›</span>
-              </div>
-              <div style={{display:"flex",flexWrap:"wrap",gap:3,marginBottom:8}}>
-                <B c={competColor(s.compet)}>{s.compet}</B>
-                <B c={C.purple}>{s.cat}</B>
-              </div>
-              <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
-                <div>
-                  <div style={{fontSize:10,color:C.textDim}}>Attending Salary</div>
-                  <div style={{fontSize:15,fontWeight:800,color:salColor}}>{s.salAttending}</div>
-                </div>
-                <div style={{textAlign:"right"}}>
-                  <div style={{fontSize:10,color:C.textDim}}>Lifestyle</div>
-                  <div style={{fontSize:11,color:C.textMuted}}>{s.lifestyle.split(" ").slice(-1)[0]}</div>
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-// ── Pathway Detail View ───────────────────────────────────────────────────────
-function PathDetail({data, isMobile, onBack}) {
-  const [activeStage, setActiveStage] = useState(0);
-  const [view, setView] = useState("yearly");
-  const [expanded, setExpanded] = useState({});
-  const views = [{id:"yearly",label:"Yearly",icon:"📅"},{id:"quarterly",label:"Quarterly",icon:"📊"},{id:"weekly",label:"Weekly",icon:"🗓️"},{id:"costs",label:"Costs",icon:"💰"}];
-  const stage = data.stages[activeStage];
-
-  const toggleEx = i => setExpanded(p=>({...p,[i]:!p[i]}));
-
-  return (
-    <div>
-      {/* Stage selector */}
-      <div style={{display:"flex",gap:6,marginBottom:14,overflowX:"auto",paddingBottom:6,WebkitOverflowScrolling:"touch"}}>
-        {data.stages.map((s,i)=>(
-          <button key={i} onClick={()=>{setActiveStage(i);setExpanded({});}} style={{
-            padding:isMobile?"8px 12px":"10px 18px",borderRadius:10,
-            border:`2px solid ${activeStage===i?s.color:C.cardBorder}`,
-            background:activeStage===i?s.color+"14":C.card,
-            color:activeStage===i?s.color:C.textMuted,
-            cursor:"pointer",fontSize:isMobile?11:13,fontWeight:600,whiteSpace:"nowrap",flexShrink:0,
-          }}>{s.icon} {isMobile?s.short:s.name}</button>
-        ))}
-      </div>
-
-      {/* Progress */}
-      <div style={{marginBottom:12}}>
-        <div style={{fontSize:11,color:C.textMuted,marginBottom:4}}>Stage {activeStage+1} of {data.stages.length}: {stage.name}</div>
-        <div style={{height:6,background:C.bgAlt,borderRadius:3,overflow:"hidden"}}>
-          <div style={{height:"100%",width:`${((activeStage+1)/data.stages.length)*100}%`,background:stage.color,borderRadius:3,transition:"width 0.4s"}}/>
-        </div>
-      </div>
-
-      {/* Stage header */}
-      <Card style={{padding:isMobile?14:18,marginBottom:14,borderLeft:`4px solid ${stage.color}`,display:"flex",gap:12,alignItems:"flex-start"}}>
-        <span style={{fontSize:32}}>{stage.icon}</span>
-        <div style={{flex:1}}>
-          <div style={{fontSize:17,fontWeight:700,color:C.text}}>{stage.name}</div>
-          <div style={{fontSize:12,color:C.textMuted,marginTop:2}}>{stage.years} · {stage.desc}</div>
-          <div style={{marginTop:8,display:"flex",flexWrap:"wrap",gap:4}}>
-            <B c={C.red}>💸 {stage.cost}</B>
-            {stage.milestones.map((m,i)=><B key={i} c={C.green}>{m}</B>)}
-          </div>
-        </div>
-      </Card>
-
-      {/* What matters (collapsible) */}
-      <Card style={{marginBottom:14,overflow:"hidden"}}>
-        <div onClick={()=>toggleEx("wm")} style={{padding:"12px 16px",cursor:"pointer",display:"flex",alignItems:"center",gap:8}}>
-          <span>⭐</span><span style={{flex:1,fontSize:13,fontWeight:700,color:data.color}}>What Matters Most in {data.shortTitle}</span>
-          <span style={{transform:expanded.wm?"rotate(180deg)":"rotate(0deg)",transition:"transform 0.2s",color:C.textDim}}>▼</span>
-        </div>
-        {expanded.wm && (
-          <div style={{padding:"0 16px 14px"}}>
-            {data.whatMatters.map((item,i)=>(
-              <div key={i} style={{display:"flex",gap:10,fontSize:12,color:C.textMuted,marginBottom:5,lineHeight:1.5}}>
-                <span style={{background:data.color+"18",color:data.color,minWidth:22,height:22,borderRadius:6,display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,fontWeight:700,flexShrink:0}}>{i+1}</span>{item}
-              </div>
-            ))}
-          </div>
-        )}
-      </Card>
-
-      {/* View toggle */}
-      <div style={{display:"flex",gap:3,background:C.bgAlt,borderRadius:10,padding:3,marginBottom:16,flexWrap:"wrap"}}>
-        {views.map(v=>(
-          <button key={v.id} onClick={()=>setView(v.id)} style={{padding:"7px 14px",borderRadius:8,border:"none",cursor:"pointer",fontSize:12,fontWeight:600,background:view===v.id?C.card:C.bgAlt,color:view===v.id?C.accent:C.textMuted,flex:"1 1 auto",boxShadow:view===v.id?C.shadow:"none",transition:"all 0.2s"}}>
-            {v.icon} {v.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Content */}
-      {view==="yearly" && stage.years_detail.map((yd,yi)=>(
-        <Card key={yi} style={{marginBottom:14,overflow:"hidden"}}>
-          <div style={{padding:"14px 16px",background:stage.color+"0C",borderBottom:`1px solid ${C.cardBorder}`}}>
-            <div style={{fontSize:15,fontWeight:700,color:C.text}}>{yd.year}</div>
-            <div style={{fontSize:11,color:C.textMuted,marginTop:2}}>Focus: {yd.focus}</div>
-            <div style={{marginTop:6,display:"flex",flexWrap:"wrap",gap:3}}>{yd.subjects.map((s,i)=><B key={i} c={stage.color}>{s}</B>)}</div>
-          </div>
-          <div style={{padding:"14px 16px"}}>
-            <div style={{fontSize:12,fontWeight:600,color:C.accent,marginBottom:7}}>🎯 KPIs & Milestones</div>
-            {yd.kpis.map((k,i)=>(
-              <div key={i} style={{display:"flex",gap:7,fontSize:12,color:C.textMuted,marginBottom:5,lineHeight:1.5}}>
-                <span style={{color:C.green,flexShrink:0}}>✓</span>{k}
-              </div>
-            ))}
-          </div>
-        </Card>
-      ))}
-
-      {view==="quarterly" && stage.years_detail.map((yd,yi)=>(
-        <div key={yi} style={{marginBottom:20}}>
-          <div style={{fontSize:14,fontWeight:700,color:stage.color,marginBottom:8,paddingBottom:6,borderBottom:`2px solid ${stage.color}20`}}>{yd.year} — Quarterly Goals</div>
-          <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"repeat(auto-fill,minmax(260px,1fr))",gap:10}}>
-            {yd.q.map((q,qi)=>(
-              <div key={qi} style={{padding:14,background:C.card,borderRadius:12,border:`1px solid ${C.cardBorder}`,borderTop:`3px solid ${stage.color}`}}>
-                <div style={{fontSize:12,fontWeight:700,color:stage.color,marginBottom:8}}>{q.q}</div>
-                {q.g.map((g,gi)=>(
-                  <div key={gi} style={{display:"flex",gap:7,fontSize:11,color:C.textMuted,lineHeight:1.5,marginBottom:4}}>
-                    <span style={{color:C.textDim,flexShrink:0}}>▸</span>{g}
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
-
-      {view==="weekly" && stage.years_detail.map((yd,yi)=>(
-        <Card key={yi} style={{marginBottom:12,padding:16}}>
-          <div style={{fontSize:14,fontWeight:700,color:stage.color,marginBottom:10}}>{yd.year} — Typical Weekly Schedule</div>
-          {[["📅","Monday–Friday",yd.weekly.mf],["📖","Saturday",yd.weekly.sat],["🌟","Sunday",yd.weekly.sun]].map(([icon,day,plan],i)=>(
-            <div key={i} style={{display:"flex",gap:10,padding:"10px 12px",background:C.bgAlt,borderRadius:10,marginBottom:6}}>
-              <span style={{fontSize:18}}>{icon}</span>
-              <div><div style={{fontSize:12,fontWeight:700,color:C.accent}}>{day}</div><div style={{fontSize:12,color:C.textMuted,marginTop:2,lineHeight:1.5}}>{plan}</div></div>
-            </div>
-          ))}
-        </Card>
-      ))}
-
-      {view==="costs" && (
-        <div>
-          <Card style={{overflow:"hidden",marginBottom:14}}>
-            <div style={{padding:"12px 16px",background:C.bgAlt,borderBottom:`1px solid ${C.cardBorder}`}}>
-              <div style={{fontSize:13,fontWeight:700,color:C.text}}>💰 Full Investment & Income Breakdown — {data.shortTitle}</div>
-            </div>
-            <div style={{overflowX:"auto"}}>
-              <table style={{width:"100%",borderCollapse:"collapse",fontSize:12}}>
-                <thead>
-                  <tr style={{background:C.bgAlt}}>
-                    {["Stage","Investment","Income","Notes"].map((h,i)=>(
-                      <th key={i} style={{padding:"8px 12px",textAlign:"left",fontWeight:600,color:C.textMuted,borderBottom:`1px solid ${C.cardBorder}`,whiteSpace:"nowrap"}}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {costIncome[data.id].map((row,ri)=>(
-                    <tr key={ri} style={{borderBottom:`1px solid ${C.cardBorder}`,background:ri%2===0?C.card:C.bgAlt+"80"}}>
-                      <td style={{padding:"10px 12px",fontWeight:600,color:C.text}}>{row.stage}</td>
-                      <td style={{padding:"10px 12px",color:row.invest==="$0"?C.textDim:C.red,fontWeight:700}}>{row.invest}</td>
-                      <td style={{padding:"10px 12px",color:row.income==="$0"?C.textDim:C.green,fontWeight:700}}>{row.income}</td>
-                      <td style={{padding:"10px 12px",color:C.textMuted,fontSize:11}}>{row.notes}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Card>
-          <Card style={{padding:14}}>
-            <div style={{fontSize:13,fontWeight:700,color:C.orange,marginBottom:8}}>💡 Resident Salary Breakdown (Both Paths)</div>
-            <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"repeat(3,1fr)",gap:8}}>
-              {[["PGY-1 (Year 1)","$60,000–$65,000/yr",C.orange],["PGY-2 (Year 2)","$63,000–$68,000/yr",C.blue],["PGY-3 (Year 3)","$65,000–$72,000/yr",C.green]].map(([yr,sal,col],i)=>(
-                <div key={i} style={{padding:10,background:col+"0A",borderRadius:8,border:`1px solid ${col}25`,textAlign:"center"}}>
-                  <div style={{fontSize:11,color:C.textMuted,fontWeight:600}}>{yr}</div>
-                  <div style={{fontSize:14,fontWeight:800,color:col,marginTop:3}}>{sal}</div>
-                </div>
-              ))}
-            </div>
-            <div style={{marginTop:10,fontSize:11,color:C.textMuted}}>ℹ️ Resident salaries are similar across both paths. Some programs offer additional moonlighting income ($10K–$30K/yr extra) in PGY-2+.</div>
-          </Card>
-        </div>
-      )}
-
-      {/* Stage nav */}
-      <div style={{display:"flex",justifyContent:"space-between",marginTop:24,paddingTop:14,borderTop:`1px solid ${C.cardBorder}`,gap:10}}>
-        <button disabled={activeStage===0} onClick={()=>{setActiveStage(p=>p-1);setExpanded({});window.scrollTo(0,0);}} style={{padding:isMobile?"9px 14px":"10px 22px",borderRadius:10,border:`1px solid ${C.cardBorder}`,background:C.card,color:activeStage===0?C.textDim:C.text,cursor:activeStage===0?"default":"pointer",fontSize:13,fontWeight:600,opacity:activeStage===0?0.4:1}}>← Prev</button>
-        <button disabled={activeStage===data.stages.length-1} onClick={()=>{setActiveStage(p=>p+1);setExpanded({});window.scrollTo(0,0);}} style={{padding:isMobile?"9px 14px":"10px 22px",borderRadius:10,border:"none",background:activeStage===data.stages.length-1?C.textDim:stage.color,color:"#fff",cursor:activeStage===data.stages.length-1?"default":"pointer",fontSize:13,fontWeight:600,opacity:activeStage===data.stages.length-1?0.4:1}}>Next →</button>
-      </div>
-    </div>
-  );
-}
-
-// ── Home / Landing ────────────────────────────────────────────────────────────
-function HomePage({onSelect, isMobile}) {
-  return (
-    <div>
-      <div style={{textAlign:"center",marginBottom:32}}>
-        <div style={{fontSize:isMobile?44:56,marginBottom:8}}>🩺</div>
-        <h1 style={{fontSize:isMobile?24:32,fontWeight:800,color:C.text,marginBottom:6}}>Path to Doctor</h1>
-        <p style={{color:C.textMuted,fontSize:isMobile?13:15,maxWidth:520,margin:"0 auto"}}>Complete roadmap from Grade 9 to Attending Physician — with timelines, costs, income, and specialization options.</p>
-      </div>
-
-      <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"1fr 1fr",gap:16,maxWidth:720,margin:"0 auto 32px"}}>
-        {[
-          {data:indiaPath,highlights:["NEET UG → Govt MBBS","5.5-yr MBBS + USMLE prep","USMLE Step 1: 240+ target","Total cost: ~$26K–$58K","Match as IMG (harder)"]},
-          {data:usPath,highlights:["SAT 1500+ / ACT 34+","4-yr Pre-Med + MCAT 515+","4-yr Medical School","Total cost: ~$248K–$436K","Match as US grad (easier)"]},
-        ].map(({data:d,highlights},i)=>(
-          <div key={i} onClick={()=>onSelect(d.id)} style={{background:C.card,borderRadius:18,border:`2px solid ${C.cardBorder}`,padding:isMobile?18:24,cursor:"pointer",position:"relative",overflow:"hidden",transition:"all 0.25s",boxShadow:C.shadow}}
-            onMouseEnter={e=>{e.currentTarget.style.borderColor=d.color;e.currentTarget.style.boxShadow=`0 6px 20px ${d.color}18`;}}
-            onMouseLeave={e=>{e.currentTarget.style.borderColor=C.cardBorder;e.currentTarget.style.boxShadow=C.shadow;}}>
-            <div style={{position:"absolute",top:0,left:0,right:0,height:4,background:d.color,borderRadius:"18px 18px 0 0"}}/>
-            <div style={{fontSize:40,marginBottom:10}}>{d.icon}</div>
-            <div style={{fontSize:isMobile?16:18,fontWeight:700,color:C.text,marginBottom:4}}>{d.shortTitle}</div>
-            <div style={{marginBottom:12,display:"flex",flexWrap:"wrap",gap:3}}>
-              {["3 years residency","~13–16 yrs total"].map((t,i)=><B key={i} c={d.color}>{t}</B>)}
-            </div>
-            {highlights.map((h,hi)=>(
-              <div key={hi} style={{display:"flex",gap:6,fontSize:12,color:C.textMuted,marginBottom:4}}>
-                <span style={{width:6,height:6,borderRadius:3,background:d.color,flexShrink:0,marginTop:4}}/>
-                {h}
-              </div>
-            ))}
-            <div style={{marginTop:14,padding:"9px 0",textAlign:"center",background:d.color+"12",borderRadius:10,fontSize:13,fontWeight:600,color:d.color}}>View Full Plan →</div>
-          </div>
-        ))}
-      </div>
-
-      {/* Quick comparison */}
-      <Card style={{maxWidth:720,margin:"0 auto",overflow:"hidden"}}>
-        <div style={{padding:"12px 16px",background:C.bgAlt,borderBottom:`1px solid ${C.cardBorder}`,fontSize:13,fontWeight:700,color:C.text}}>Quick Comparison</div>
-        <div style={{overflowX:"auto"}}>
-          <table style={{width:"100%",borderCollapse:"collapse",fontSize:12,minWidth:380}}>
-            <thead><tr style={{background:C.bgAlt}}>
-              {["Aspect","🇮🇳 India MBBS","🇺🇸 US Pre-Med"].map((h,i)=>(
-                <th key={i} style={{padding:"8px 12px",textAlign:"left",fontWeight:600,color:C.textMuted,borderBottom:`1px solid ${C.cardBorder}`}}>{h}</th>
-              ))}
-            </tr></thead>
+      <div style={{marginTop:"40px"}}>
+        <h2 style={{fontSize:isMobile?"18px":"24px",fontWeight:"700",marginBottom:"20px",color:C.text}}>Quick Comparison</h2>
+        <div style={{overflowX:"auto",width:"100%",className:"scroll-x"}}>
+          <table style={{width:"100%",borderCollapse:"collapse",fontSize:isMobile?"12px":"14px",minWidth:"300px"}}>
+            <thead>
+              <tr style={{backgroundColor:C.bgAlt,borderBottom:`2px solid ${C.cardBorder}`}}>
+                <th style={{padding:"12px",textAlign:"left",fontWeight:"600",color:C.text}}>Aspect</th>
+                <th style={{padding:"12px",textAlign:"left",fontWeight:"600",color:C.text}}>🇮🇳 India</th>
+                <th style={{padding:"12px",textAlign:"left",fontWeight:"600",color:C.text}}>🇺🇸 US</th>
+                <th style={{padding:"12px",textAlign:"left",fontWeight:"600",color:C.text}}>🇬🇧 UK</th>
+              </tr>
+            </thead>
             <tbody>
-              {[["Key Entrance","NEET UG (Bio/Chem/Phys)","SAT/ACT + MCAT"],["Med School","5.5 yr MBBS (included)","4 yr MD (separate)"],["Licensing Exams","USMLE 1, 2CK, 3","USMLE 1, 2CK, 3"],["Total Cost","$26K–$58K","$248K–$436K"],["Residency Match","Harder as IMG","Easier as US grad"],["Residency Duration","3 years","3 years"],["Time to Attending","~13 years","~16 years"],["Step 1 Weight","Very high (key to match)","Less (now pass/fail)"]].map((row,i)=>(
-                <tr key={i} style={{borderBottom:`1px solid ${C.cardBorder}`,background:i%2===0?C.card:"#f8fafc"}}>
-                  {row.map((c,j)=>(
-                    <td key={j} style={{padding:"8px 12px",color:j===0?C.textMuted:C.text,fontWeight:j===0?600:400}}>{c}</td>
-                  ))}
+              {[
+                {aspect:"Duration",india:"~15 yrs",us:"~17 yrs",uk:"~14 yrs"},
+                {aspect:"Total Cost",india:"$30K–$50K",us:"$300K–$400K",uk:"$60K–$100K"},
+                {aspect:"Entry Exam",india:"NEET",us:"SAT/MCAT",uk:"A-Levels/UCAT"},
+                {aspect:"Post-MBBS Work",india:"USMLE required for US",us:"US residency match",uk:"F1/F2 then specialty training"},
+                {aspect:"Attending Salary (US)",india:"$220K–$1.1M",us:"$220K–$1.1M",uk:"$110K–$150K (UK, or move to US)"},
+              ].map((r,i)=>(
+                <tr key={i} style={{borderBottom:`1px solid ${C.cardBorder}`}}>
+                  <td style={{padding:"12px",fontWeight:"600",color:C.text}}>{r.aspect}</td>
+                  <td style={{padding:"12px",color:C.textMuted}}>{r.india}</td>
+                  <td style={{padding:"12px",color:C.textMuted}}>{r.us}</td>
+                  <td style={{padding:"12px",color:C.textMuted}}>{r.uk}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </Card>
+      </div>
     </div>
   );
 }
 
-// ── Root App ──────────────────────────────────────────────────────────────────
-function App() {
-  const [page, setPage] = useState("home");
-  const [isMobile, setIsMobile] = useState(window.innerWidth<640);
+function SpecializationsPage({isMobile}) {
+  const [selectedSpec, setSelectedSpec] = useState(null);
 
-  useEffect(()=>{
-    const fn = ()=>setIsMobile(window.innerWidth<640);
-    window.addEventListener("resize",fn);
-    return ()=>window.removeEventListener("resize",fn);
-  },[]);
+  if (selectedSpec) {
+    const spec = specializations.find(s => s.id === selectedSpec);
+    const aiRiskColor = spec.aiRisk < 25 ? C.green : spec.aiRisk < 50 ? C.orange : C.red;
 
-  const navItems = [
-    {id:"home",label:"Pathways",icon:"🏠"},
-    {id:"timeline",label:"Timeline",icon:"📊"},
-    {id:"specializations",label:"Specializations",icon:"🔬"},
-    {id:"india",label:"India Plan",icon:"🇮🇳"},
-    {id:"us",label:"US Plan",icon:"🇺🇸"},
-  ];
+    return (
+      <div style={{padding:isMobile?"16px":"24px",maxWidth:"1200px",margin:"0 auto"}} className="page-content">
+        <button onClick={() => setSelectedSpec(null)} style={{marginBottom:"16px",padding:"8px 16px",backgroundColor:C.bgAlt,border:`1px solid ${C.cardBorder}`,borderRadius:"4px",cursor:"pointer",fontSize:"14px",minHeight:"44px"}}>
+          ← Back to Specializations
+        </button>
+        <div style={{backgroundColor:C.card,borderRadius:"8px",border:`1px solid ${C.cardBorder}`,padding:isMobile?"16px":"24px"}}>
+          <div style={{display:"flex",alignItems:"center",marginBottom:"20px",gap:"16px",flexWrap:isMobile?"wrap":"nowrap"}}>
+            <div style={{fontSize:"48px"}}>{spec.icon}</div>
+            <div>
+              <h1 style={{fontSize:isMobile?"22px":"28px",fontWeight:"700",marginBottom:"8px",color:C.text}}>{spec.name}</h1>
+              <p style={{fontSize:"14px",color:C.textMuted,margin:0}}>{spec.desc}</p>
+            </div>
+          </div>
+
+          <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"repeat(2, 1fr)",gap:"16px",marginBottom:"24px"}}>
+            <Card style={{backgroundColor:C.accentBg}}>
+              <h3 style={{fontSize:"12px",fontWeight:"600",color:C.accent,textTransform:"uppercase",marginBottom:"8px"}}>Residency</h3>
+              <p style={{fontSize:"20px",fontWeight:"700",color:C.text,margin:0}}>{spec.residency}</p>
+            </Card>
+            <Card style={{backgroundColor:C.accentBg}}>
+              <h3 style={{fontSize:"12px",fontWeight:"600",color:C.accent,textTransform:"uppercase",marginBottom:"8px"}}>Attending Salary</h3>
+              <p style={{fontSize:"20px",fontWeight:"700",color:C.text,margin:0}}>{spec.salAttending}</p>
+            </Card>
+            <Card style={{backgroundColor:C.accentBg}}>
+              <h3 style={{fontSize:"12px",fontWeight:"600",color:C.accent,textTransform:"uppercase",marginBottom:"8px"}}>Lifestyle</h3>
+              <p style={{fontSize:"16px",fontWeight:"600",color:C.text,margin:0}}>{spec.lifestyle}</p>
+            </Card>
+            <Card style={{backgroundColor:C.accentBg}}>
+              <h3 style={{fontSize:"12px",fontWeight:"600",color:C.accent,textTransform:"uppercase",marginBottom:"8px"}}>Weekly Hours</h3>
+              <p style={{fontSize:"16px",fontWeight:"600",color:C.text,margin:0}}>{spec.hours}</p>
+            </Card>
+          </div>
+
+          <div style={{marginBottom:"24px",backgroundColor:"#f5f5f5",padding:"16px",borderRadius:"8px",border:`2px solid ${aiRiskColor}`}}>
+            <h3 style={{fontSize:"14px",fontWeight:"700",color:C.text,marginBottom:"12px"}}>AI Risk Assessment</h3>
+            <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"repeat(2, 1fr)",gap:"16px"}}>
+              <div>
+                <div style={{fontSize:"36px",fontWeight:"700",color:aiRiskColor,marginBottom:"4px"}}>{spec.aiRisk}%</div>
+                <p style={{fontSize:"12px",color:C.textMuted,margin:0}}>Automation Risk Score</p>
+              </div>
+              <div>
+                <div style={{width:"100%",height:"24px",backgroundColor:C.bgAlt,borderRadius:"4px",overflow:"hidden"}}>
+                  <div style={{height:"100%",width:`${spec.aiRisk}%`,backgroundColor:aiRiskColor,transition:"width 0.3s"}}></div>
+                </div>
+                <p style={{fontSize:"12px",color:C.textMuted,marginTop:"4px",margin:0}}>Risk Level: {spec.aiLevel}</p>
+              </div>
+            </div>
+            <p style={{fontSize:"13px",color:C.text,marginTop:"12px",marginBottom:"8px",fontStyle:"italic"}}>{spec.aiImpact}</p>
+            <p style={{fontSize:"12px",color:C.textMuted,margin:0}}>AI-Resistant Skills: {spec.aiSafe}</p>
+          </div>
+
+          <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"repeat(2, 1fr)",gap:"24px"}}>
+            <div>
+              <h3 style={{fontSize:"15px",fontWeight:"700",marginBottom:"12px",color:C.text}}>Pros</h3>
+              <ul style={{margin:0,paddingLeft:"20px",color:C.textMuted,fontSize:"13px"}}>
+                {spec.pros.map((pro,i) => <li key={i} style={{marginBottom:"8px"}}>{pro}</li>)}
+              </ul>
+            </div>
+            <div>
+              <h3 style={{fontSize:"15px",fontWeight:"700",marginBottom:"12px",color:C.text}}>Cons</h3>
+              <ul style={{margin:0,paddingLeft:"20px",color:C.textMuted,fontSize:"13px"}}>
+                {spec.cons.map((con,i) => <li key={i} style={{marginBottom:"8px"}}>{con}</li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div style={{minHeight:"100vh",background:C.bg}}>
-      {/* Nav */}
-      <div style={{background:C.card,borderBottom:`1px solid ${C.cardBorder}`,position:"sticky",top:0,zIndex:100,boxShadow:"0 1px 4px rgba(0,0,0,0.06)"}}>
-        <div style={{maxWidth:1100,margin:"0 auto",padding:"0 12px",display:"flex",alignItems:"center",gap:2,overflowX:"auto",WebkitOverflowScrolling:"touch"}}>
-          <div style={{padding:"14px 8px",fontSize:20,flexShrink:0}}>🩺</div>
-          {navItems.map(n=>(
-            <button key={n.id} onClick={()=>{setPage(n.id);window.scrollTo(0,0);}} style={{
-              padding:isMobile?"10px 10px":"12px 14px",border:"none",background:"transparent",cursor:"pointer",
-              fontSize:isMobile?11:13,fontWeight:600,color:page===n.id?C.accent:C.textMuted,
-              borderBottom:page===n.id?`2px solid ${C.accent}`:"2px solid transparent",
-              whiteSpace:"nowrap",flexShrink:0,transition:"color 0.2s",
-            }}>{isMobile?n.icon:" "+n.icon+" "}{!isMobile&&n.label}</button>
+    <div style={{padding:isMobile?"16px":"24px",maxWidth:"1200px",margin:"0 auto"}} className="page-content">
+      <h1 style={{fontSize:isMobile?"24px":"32px",fontWeight:"700",marginBottom:"8px",color:C.text}}>Medical Specializations</h1>
+      <p style={{fontSize:"14px",color:C.textMuted,marginBottom:"24px"}}>Explore different medical specialties with salaries, lifestyle, and AI risk assessment.</p>
+
+      <div style={{display:"grid",gridTemplateColumns:isMobile?"repeat(2, 1fr)":"repeat(3, 1fr)",gap:"12px"}}>
+        {specializations.map(spec => (
+          <Card key={spec.id} style={{cursor:"pointer",transition:"all 0.2s"}} onMouseEnter={(e)=>e.currentTarget.style.boxShadow=C.shadowMd} onMouseLeave={(e)=>e.currentTarget.style.boxShadow="none"} onTouchStart={(e)=>e.currentTarget.style.opacity="0.85"} onTouchEnd={(e)=>e.currentTarget.style.opacity="1"}>
+            <div onClick={() => setSelectedSpec(spec.id)} style={{cursor:"pointer"}}>
+              <div style={{fontSize:"32px",marginBottom:"8px"}}>{spec.icon}</div>
+              <h3 style={{fontSize:"15px",fontWeight:"700",marginBottom:"8px",color:C.text}}>{spec.name}</h3>
+              <p style={{fontSize:"12px",color:C.textMuted,marginBottom:"8px"}}>{spec.residency}</p>
+              <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"8px",flexWrap:"wrap",gap:"4px"}}>
+                <span style={{fontSize:"13px",fontWeight:"600",color:C.accent}}>{spec.salAttending}</span>
+                <span style={{fontSize:"11px",padding:"4px 8px",backgroundColor:spec.aiRisk<25?`${C.green}20`:spec.aiRisk<50?`${C.orange}20`:`${C.red}20`,color:spec.aiRisk<25?C.green:spec.aiRisk<50?C.orange:C.red,borderRadius:"4px",fontWeight:"600"}}>
+                  AI: {spec.aiRisk}%
+                </span>
+              </div>
+              <button onClick={(e)=>{e.stopPropagation();setSelectedSpec(spec.id);}} style={{width:"100%",padding:"8px",fontSize:"12px",backgroundColor:C.accent,color:"white",border:"none",borderRadius:"4px",cursor:"pointer",fontWeight:"600",minHeight:"36px"}}>
+                Details
+              </button>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function PathDetail({data,isMobile}) {
+  const [currentStage, setCurrentStage] = useState(0);
+  const [touchStartX, setTouchStartX] = useState(null);
+
+  const handleTouchStart = (e) => {
+    setTouchStartX(e.touches[0].clientX);
+  };
+
+  const handleTouchEnd = (e) => {
+    if (!touchStartX) return;
+    const touchEndX = e.changedTouches[0].clientX;
+    const delta = touchStartX - touchEndX;
+    if (delta > 60) {
+      setCurrentStage(Math.min(currentStage + 1, data.quarterlyGoals.length - 1));
+    } else if (delta < -60) {
+      setCurrentStage(Math.max(currentStage - 1, 0));
+    }
+    setTouchStartX(null);
+  };
+
+  const stage = data.quarterlyGoals[currentStage];
+  const TOTAL_STAGES = data.quarterlyGoals.length;
+
+  return (
+    <div style={{padding:isMobile?"16px":"24px",maxWidth:"1200px",margin:"0 auto"}} className="page-content" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+      <h1 style={{fontSize:isMobile?"24px":"32px",fontWeight:"700",marginBottom:"16px",color:C.text}}>
+        {data.emoji} {data.name}
+      </h1>
+
+      <Card style={{marginBottom:"24px",backgroundColor:C.accentBg,padding:isMobile?"16px":"24px"}}>
+        <h2 style={{fontSize:isMobile?"18px":"22px",fontWeight:"700",marginBottom:"16px",color:C.text}}>Timeline Overview</h2>
+        <div style={{display:"flex",height:"48px",marginBottom:"16px",gap:"4px",alignItems:"stretch",overflowX:"auto",className:"scroll-x"}}>
+          {data.timeline.map((phase, i) => (
+            <div key={i} style={{flex:`${phase.years}`,backgroundColor:phase.color,borderRadius:"4px",display:"flex",alignItems:"center",justifyContent:"center",padding:"8px",minWidth:"50px"}}>
+              <span style={{fontSize:"11px",fontWeight:"600",color:"white",textAlign:"center"}}>{phase.label}</span>
+            </div>
           ))}
+        </div>
+        <p style={{fontSize:"13px",color:C.textMuted,margin:0}}>Total duration: {TOTAL_YRS} years from high school to attending physician</p>
+      </Card>
+
+      <div style={{marginBottom:"24px",display:"flex",gap:"8px",justifyContent:"space-between",overflowX:"auto",className:"scroll-x"}}>
+        {data.quarterlyGoals.map((q, i) => (
+          <button key={i} onClick={() => setCurrentStage(i)} style={{padding:"8px 12px",borderRadius:"6px",border:currentStage===i?`2px solid ${C.accent}`:`1px solid ${C.cardBorder}`,backgroundColor:currentStage===i?C.accentBg:C.card,color:currentStage===i?C.accent:C.text,cursor:"pointer",fontWeight:"600",fontSize:"12px",whiteSpace:"nowrap",transition:"all 0.2s",minHeight:"44px"}}>
+            {q.quarter.split(":")[0]}
+          </button>
+        ))}
+      </div>
+
+      <Card style={{marginBottom:"24px",padding:isMobile?"16px":"24px"}}>
+        <h2 style={{fontSize:isMobile?"18px":"22px",fontWeight:"700",marginBottom:"16px",color:C.text}}>{stage.quarter}</h2>
+        <ul style={{margin:0,paddingLeft:"20px",color:C.textMuted,fontSize:"13px"}}>
+          {stage.goals.map((goal, i) => (
+            <li key={i} style={{marginBottom:"12px"}}>{goal}</li>
+          ))}
+        </ul>
+      </Card>
+
+      <div style={{marginBottom:"24px"}}>
+        <h2 style={{fontSize:isMobile?"18px":"22px",fontWeight:"700",marginBottom:"16px",color:C.text}}>Cost & Income by Stage</h2>
+        <div style={{overflowX:"auto",className:"scroll-x"}}>
+          <div style={{display:"grid",gridTemplateColumns:`repeat(${costIncome[data.name.toLowerCase().includes("india")?"india":data.name.toLowerCase().includes("us")?"us":"uk"].length}, minmax(240px, 1fr))`,gap:"12px",minWidth:"100%"}}>
+            {costIncome[data.name.toLowerCase().includes("india")?"india":data.name.toLowerCase().includes("us")?"us":"uk"].map((item, i) => (
+              <Card key={i} style={{padding:"16px"}}>
+                <h3 style={{fontSize:"13px",fontWeight:"700",marginBottom:"8px",color:C.text}}>{item.stage}</h3>
+                <div style={{marginBottom:"8px"}}>
+                  <p style={{fontSize:"11px",color:C.textMuted,margin:"0 0 4px 0"}}>Investment</p>
+                  <p style={{fontSize:"15px",fontWeight:"700",color:C.red,margin:0}}>{item.invest}</p>
+                </div>
+                <div style={{marginBottom:"8px"}}>
+                  <p style={{fontSize:"11px",color:C.textMuted,margin:"0 0 4px 0"}}>Income</p>
+                  <p style={{fontSize:"15px",fontWeight:"700",color:C.green,margin:0}}>{item.income}</p>
+                </div>
+                <p style={{fontSize:"11px",color:C.textMuted,margin:0}}>{item.notes}</p>
+              </Card>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Content */}
-      <div style={{maxWidth:1100,margin:"0 auto",padding:isMobile?"16px 12px":"28px 20px"}}>
-        {page==="home" && <HomePage onSelect={id=>{setPage(id);window.scrollTo(0,0);}} isMobile={isMobile}/>}
-        {page==="timeline" && <TimelinePage isMobile={isMobile}/>}
-        {page==="specializations" && <SpecializationsPage isMobile={isMobile}/>}
-        {page==="india" && <PathDetail data={indiaPath} isMobile={isMobile} onBack={()=>setPage("home")}/>}
-        {page==="us" && <PathDetail data={usPath} isMobile={isMobile} onBack={()=>setPage("home")}/>}
-      </div>
-
-      <div style={{textAlign:"center",padding:"20px 0",fontSize:11,color:C.textDim,borderTop:`1px solid ${C.cardBorder}`,marginTop:20}}>
-        Path to Doctor Planner — Built for future physicians 🩺
+      <div>
+        <h2 style={{fontSize:isMobile?"18px":"22px",fontWeight:"700",marginBottom:"16px",color:C.text}}>Weekly Milestones</h2>
+        <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"repeat(2, 1fr)",gap:"16px"}}>
+          {data.weeklyPlan.map((item, i) => (
+            <Card key={i} style={{padding:"16px"}}>
+              <h3 style={{fontSize:"14px",fontWeight:"700",marginBottom:"8px",color:C.text}}>{item.week}</h3>
+              <p style={{fontSize:"13px",color:C.textMuted,margin:0}}>{item.desc}</p>
+            </Card>
+          ))}
+        </div>
       </div>
     </div>
   );
 }
 
-ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+function TimelinePage({isMobile}) {
+  const paths = [
+    {name:"India MBBS",phases:PHASES_INDIA,costTotal:"$30K–$50K"},
+    {name:"US Pre-Med & Med School",phases:PHASES_US,costTotal:"$300K–$400K"},
+    {name:"UK Medicine",phases:PHASES_UK,costTotal:"$60K–$100K"},
+  ];
+
+  return (
+    <div style={{padding:isMobile?"16px":"24px",maxWidth:"1200px",margin:"0 auto"}} className="page-content">
+      <h1 style={{fontSize:isMobile?"24px":"32px",fontWeight:"700",marginBottom:"8px",color:C.text}}>Training Timeline Comparison</h1>
+      <p style={{fontSize:"14px",color:C.textMuted,marginBottom:"24px"}}>Visual comparison of medical training pathways across India, US, and UK.</p>
+
+      {paths.map((path, pathIdx) => (
+        <div key={pathIdx} style={{marginBottom:"32px"}}>
+          <h2 style={{fontSize:isMobile?"16px":"18px",fontWeight:"700",marginBottom:"8px",color:C.text}}>{path.name}</h2>
+          <div style={{overflowX:"auto",marginBottom:"16px",className:"scroll-x"}}>
+            <div style={{display:"flex",height:"48px",gap:"4px",alignItems:"stretch",minWidth:"100%"}}>
+              {path.phases.map((phase, i) => (
+                <div key={i} style={{flex:`${phase.years}`,backgroundColor:phase.color,borderRadius:"4px",display:"flex",alignItems:"center",justifyContent:"center",padding:"8px",minWidth:"50px"}}>
+                  <span style={{fontSize:"11px",fontWeight:"600",color:"white",textAlign:"center"}}>{phase.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"repeat(3, 1fr)",gap:"12px",marginBottom:"16px"}}>
+            {[
+              {label:"Total Investment",value:path.costTotal,color:C.red},
+              {label:"Timeline to Attending",value:"15–17 yrs",color:C.blue},
+              {label:"First Salary as Doctor",value:path.name.includes("India")?"$0 (MBBS unpaid)":path.name.includes("US")?"$60–65K (PGY-1)":"£29K+ (F1)",color:C.green},
+            ].map((stat, i) => (
+              <Card key={i} style={{padding:"12px"}}>
+                <p style={{fontSize:"12px",color:C.textMuted,margin:"0 0 4px 0"}}>{stat.label}</p>
+                <p style={{fontSize:"16px",fontWeight:"700",color:stat.color,margin:0}}>{stat.value}</p>
+              </Card>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function App() {
+  const [page, setPage] = useState("home");
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 640);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 640);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const topNavStyle = {
+    position: "sticky",
+    top: 0,
+    backgroundColor: C.card,
+    borderBottom: `1px solid ${C.cardBorder}`,
+    boxShadow: C.shadow,
+    zIndex: 100,
+    padding: isMobile ? "8px 12px" : "12px 24px",
+    display: "flex",
+    gap: "8px",
+    overflowX: "auto",
+    alignItems: "center",
+  };
+
+  const navButtonStyle = (active) => ({
+    padding: isMobile ? "8px 12px" : "10px 16px",
+    borderRadius: "6px",
+    border: active ? `2px solid ${C.accent}` : `1px solid ${C.cardBorder}`,
+    backgroundColor: active ? C.accentBg : C.card,
+    color: active ? C.accent : C.text,
+    cursor: "pointer",
+    fontSize: isMobile ? "11px" : "13px",
+    fontWeight: "600",
+    whiteSpace: "nowrap",
+    minHeight: "44px",
+    transition: "all 0.2s",
+  });
+
+  const bottomNavStyle = {
+    position: "fixed",
+    bottom: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: C.card,
+    borderTop: `1px solid ${C.cardBorder}`,
+    display: "grid",
+    gridTemplateColumns: "repeat(6, 1fr)",
+    gap: "4px",
+    padding: "8px 12px",
+    height: "70px",
+    zIndex: 100,
+    boxShadow: `0 -2px 8px rgba(0,0,0,0.05)`,
+  };
+
+  const bottomNavButtonStyle = (active) => ({
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "4px",
+    backgroundColor: active ? C.accentBg : "transparent",
+    border: "none",
+    borderRadius: "6px",
+    cursor: "pointer",
+    fontSize: "10px",
+    color: active ? C.accent : C.textMuted,
+    fontWeight: active ? "700" : "600",
+    padding: "4px",
+    minHeight: "44px",
+    transition: "all 0.2s",
+  });
+
+  const tabItems = [
+    {label:"Paths",icon:"🏠",page:"home"},
+    {label:"Timeline",icon:"📊",page:"timeline"},
+    {label:"Specs",icon:"🔬",page:"specializations"},
+    {label:"India",icon:"🇮🇳",page:"india"},
+    {label:"US",icon:"🇺🇸",page:"us"},
+    {label:"UK",icon:"🇬🇧",page:"uk"},
+  ];
+
+  return (
+    <div style={{minHeight:"100vh",backgroundColor:C.bg}}>
+      {!isMobile && (
+        <nav style={topNavStyle}>
+          {tabItems.map(tab => (
+            <button key={tab.page} onClick={() => setPage(tab.page)} style={navButtonStyle(page === tab.page)}>
+              {tab.icon} {tab.label}
+            </button>
+          ))}
+        </nav>
+      )}
+
+      <div style={{minHeight:isMobile?"calc(100vh - 70px)":"auto"}}>
+        {page === "home" && <HomePage onSelect={setPage} isMobile={isMobile} />}
+        {page === "timeline" && <TimelinePage isMobile={isMobile} />}
+        {page === "specializations" && <SpecializationsPage isMobile={isMobile} />}
+        {page === "india" && <PathDetail data={indiaPath} isMobile={isMobile} />}
+        {page === "us" && <PathDetail data={usPath} isMobile={isMobile} />}
+        {page === "uk" && <PathDetail data={ukPath} isMobile={isMobile} />}
+      </div>
+
+      {isMobile && (
+        <nav style={bottomNavStyle} className="bottom-nav">
+          {tabItems.map(tab => (
+            <button key={tab.page} onClick={() => setPage(tab.page)} style={bottomNavButtonStyle(page === tab.page)}>
+              <div style={{fontSize:"20px"}}>{tab.icon}</div>
+              <div>{tab.label}</div>
+            </button>
+          ))}
+        </nav>
+      )}
+
+      <footer style={{
+        backgroundColor: C.bgAlt,
+        borderTop: `1px solid ${C.cardBorder}`,
+        padding: isMobile ? "16px" : "24px",
+        textAlign: "center",
+        color: C.textMuted,
+        fontSize: isMobile ? "11px" : "12px",
+      }}>
+        <p style={{margin:0,marginBottom:"4px"}}>Path to Doctor — A comprehensive medical school planner for aspiring physicians</p>
+        <p style={{margin:0}}>Compare India MBBS, US Pre-Med, and UK Medicine pathways with detailed timelines and specialization guides.</p>
+      </footer>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
 </script>
 </body>
 </html>
